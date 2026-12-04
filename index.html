@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machine Learning &amp; Cloud — S6</title>
+<title>Machine &amp; Deep Learning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,30 +23,21 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink);
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
   a { color: var(--accent); text-decoration: none; }
 
-  /* top bar */
-  header.top {
-    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 18px;
-    padding: 12px 22px; background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-  }
+  header.top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 18px; padding: 12px 22px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .brand { font-weight: 800; letter-spacing: .3px; display: flex; align-items: center; gap: 10px; }
-  .brand .tag { font-size: 11px; font-weight: 700; color: var(--bg); background: var(--accent2);
-    padding: 2px 8px; border-radius: 999px; letter-spacing: .5px; }
+  .brand .tag { font-size: 11px; font-weight: 700; color: var(--bg); background: var(--accent2); padding: 2px 8px; border-radius: 999px; letter-spacing: .5px; }
   nav.sections { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
   nav.sections a { font-size: 13px; font-weight: 600; color: var(--muted); padding: 7px 11px; border-radius: 9px; }
   nav.sections a:hover { color: var(--ink); background: var(--panel2); }
-  .theme-btn { background: var(--panel); border: 1px solid var(--line); color: var(--ink);
-    width: 38px; height: 34px; border-radius: 9px; cursor: pointer; font-size: 15px; }
+  .theme-btn { background: var(--panel); border: 1px solid var(--line); color: var(--ink); width: 38px; height: 34px; border-radius: 9px; cursor: pointer; font-size: 15px; }
 
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-  section.band { padding: 62px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+  section.band { padding: 60px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
   .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent2); }
   h1 { font-size: clamp(30px, 5vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -.5px; margin: 10px 0; }
   h2 { font-size: clamp(23px, 3.4vw, 32px); font-weight: 800; letter-spacing: -.3px; margin: 6px 0 4px; }
@@ -55,11 +46,8 @@
   p { max-width: 72ch; }
   .muted { color: var(--muted); }
 
-  /* hero */
-  .hero { background:
-      radial-gradient(1100px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-      radial-gradient(900px 500px at 95% 0%, color-mix(in srgb, var(--accent3) 18%, transparent), transparent 55%);
-  }
+  .hero { background: radial-gradient(1100px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, color-mix(in srgb, var(--accent3) 18%, transparent), transparent 55%); }
   .hero .stats { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; }
   .hero .stat b { font-size: 26px; font-weight: 800; display: block; }
   .hero .stat span { font-size: 12.5px; color: var(--muted); }
@@ -67,40 +55,32 @@
   .grid { display: grid; gap: 18px; }
   @media (min-width: 760px) { .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3,1fr); } }
 
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .lab { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 22px; box-shadow: var(--shadow); margin-top: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .lab { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 20px; }
   .lab .labhead { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
-  .lab .num { width: 30px; height: 30px; flex: none; border-radius: 9px; display: grid; place-items: center;
-    font-weight: 800; font-size: 14px; color: var(--bg); background: var(--accent); }
+  .lab .num { width: 30px; height: 30px; flex: none; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--bg); background: var(--accent); }
   .canvas-wrap { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 14px; }
   canvas { display: block; width: 100%; border-radius: 8px; background: var(--bg); touch-action: none; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; }
   .controls label { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-  input[type=range] { width: 160px; accent-color: var(--accent); }
-  button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 16px; border-radius: 9px;
-    font-weight: 700; font-size: 13.5px; cursor: pointer; font-family: inherit; }
+  select { padding: 6px 8px; border-radius: 7px; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); font-family: inherit; font-size: 13px; }
+  input[type=range] { width: 150px; accent-color: var(--accent); }
+  button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; font-family: inherit; }
   button.btn.ghost { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); }
   button.btn:active { transform: translateY(1px); }
   .readout { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); margin-top: 10px; }
   .readout b { color: var(--ink); }
-  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: var(--panel2); border: 1px solid var(--line); color: var(--muted); margin: 2px 3px 2px 0; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); margin: 2px 3px 2px 0; }
   .tagrow { margin-top: 12px; }
-
-  .note { font-size: 13px; color: var(--muted); background: var(--panel2); border-left: 3px solid var(--accent2);
-    padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--panel2); border-left: 3px solid var(--accent2); padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
   .note b { color: var(--ink); }
 
-  /* cloud pipeline */
-  .pipe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .pipe .step { flex: 1; min-width: 120px; background: var(--panel2); border: 1px solid var(--line);
-    border-radius: 10px; padding: 12px; font-size: 13px; transition: .25s; }
-  .pipe .step.active { border-color: var(--accent2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent2) 30%, transparent); }
-  .pipe .step .k { font-weight: 700; color: var(--ink); }
-  .pipe .step .s { font-size: 11.5px; color: var(--muted); }
+  table.algos { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+  table.algos th, table.algos td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.algos th { color: var(--accent2); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  table.algos td.n { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.algos .fam { color: var(--accent3); font-weight: 700; font-size: 12px; }
 
-  /* showcase */
   .proj { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .proj .top { padding: 18px 20px; border-bottom: 1px solid var(--line); }
   .proj .top .t { font-weight: 800; font-size: 18px; }
@@ -110,169 +90,168 @@
 
   footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 13.5px; }
   footer b { color: var(--ink); }
-  .kbd { font-family: "JetBrains Mono", monospace; background: var(--panel2); border: 1px solid var(--line);
-    padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+  .kbd { font-family: "JetBrains Mono", monospace; background: var(--panel2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="brand">ML &amp; Cloud <span class="tag">S6</span></div>
+  <div class="brand">Machine &amp; Deep Learning <span class="tag">ML</span></div>
   <nav class="sections">
-    <a href="#foundations">Foundations</a>
-    <a href="#trainer">NN Trainer</a>
-    <a href="#cnn">CNN</a>
-    <a href="#cloud">Cloud &amp; IaC</a>
+    <a href="#regression">Regression</a>
+    <a href="#classification">Classification</a>
+    <a href="#map">Algorithms</a>
+    <a href="#deep">Deep Learning</a>
+    <a href="#security">ML Security</a>
     <a href="#projects">Projects</a>
   </nav>
   <button class="theme-btn" id="themeBtn" title="Toggle theme">◐</button>
 </header>
 
-<!-- HERO -->
 <section class="band hero">
   <div class="wrap">
-    <div class="eyebrow">Semester 6 · Machine Learning &amp; Cloud</div>
-    <h1>Neural networks you can watch learn — and the cloud they run on.</h1>
-    <p class="lead">An interactive, offline module covering the machine-learning foundations from a single neuron to convolutional networks, each with a live in-browser demo, alongside the cloud and infrastructure-as-code practices that ship models to production. Everything runs locally in the browser — no install, no server.</p>
+    <div class="eyebrow">Machine Learning &amp; Deep Learning</div>
+    <h1>From a line of best fit to a network that learns.</h1>
+    <p class="lead">An interactive, offline module covering the full classical machine-learning workflow — regression, classification, and the algorithms behind them — then the step up into deep learning. Every core idea has a live demo that runs in the browser. No install, no server.</p>
     <div class="stats">
-      <div class="stat"><b>3</b><span>live ML demos</span></div>
+      <div class="stat"><b>4</b><span>live interactive demos</span></div>
+      <div class="stat"><b>11</b><span>algorithms mapped</span></div>
       <div class="stat"><b>pure JS</b><span>no frameworks, no CDN math libs</span></div>
-      <div class="stat"><b>2</b><span>real projects showcased</span></div>
     </div>
     <div class="tagrow">
-      <span class="pill">Perceptron</span><span class="pill">MLP · Backpropagation</span><span class="pill">CNN</span>
-      <span class="pill">Docker</span><span class="pill">Terraform (IaC)</span><span class="pill">Kubernetes</span>
-      <span class="pill">AWS · GCP · Oracle Cloud</span><span class="pill">CI/CD</span>
+      <span class="pill">Linear / Polynomial Regression</span><span class="pill">Logistic Regression</span><span class="pill">KNN</span>
+      <span class="pill">SVM / SVR</span><span class="pill">Decision Trees</span><span class="pill">Random Forest</span><span class="pill">Naive Bayes</span>
+      <span class="pill">Neural Networks</span><span class="pill">CNN</span>
     </div>
   </div>
 </section>
 
-<!-- FOUNDATIONS: PERCEPTRON -->
-<section class="band" id="foundations">
+<!-- REGRESSION -->
+<section class="band" id="regression">
   <div class="wrap">
-    <div class="eyebrow">Foundations</div>
-    <h2>1 · The perceptron — one neuron, one line</h2>
-    <p class="muted">A single neuron computes a weighted sum of its inputs plus a bias, then applies an activation. For two inputs, that boundary is a straight line: everything on one side fires, everything on the other does not. Drag the weights and watch the line move; press <b>Train</b> to let the perceptron learn the boundary from the labelled points itself.</p>
+    <div class="eyebrow">Supervised learning · continuous target</div>
+    <h2>1 · Regression — fitting a curve to data</h2>
+    <p class="muted">Regression predicts a continuous value. The model fits a function to the training points by minimising the squared error between its prediction and the truth. A straight line is the simplest; raising the polynomial degree bends it to follow the data — but too high a degree chases the noise and overfits. Move the sliders and watch it happen.</p>
 
     <div class="lab">
-      <div class="labhead"><div class="num">1</div><h3>Interactive perceptron</h3></div>
-      <p class="muted" style="font-size:14px">Two classes of points. The line is <code>w₁·x + w₂·y + b = 0</code>. Training nudges the weights whenever a point is misclassified (the classic perceptron rule).</p>
-      <div class="canvas-wrap"><canvas id="perceptronCanvas" height="360"></canvas></div>
+      <div class="labhead"><div class="num">1</div><h3>Regression playground</h3></div>
+      <div class="canvas-wrap"><canvas id="regCanvas" height="340"></canvas></div>
       <div class="controls">
-        <label>w₁ (weight x)<input type="range" id="pW1" min="-3" max="3" step="0.05" value="1"></label>
-        <label>w₂ (weight y)<input type="range" id="pW2" min="-3" max="3" step="0.05" value="-1"></label>
-        <label>bias<input type="range" id="pB" min="-3" max="3" step="0.05" value="0"></label>
-        <button class="btn" id="pTrain">Train (learn the line)</button>
-        <button class="btn ghost" id="pReset">New points</button>
+        <label>polynomial degree<input type="range" id="regDeg" min="1" max="9" step="1" value="1"></label>
+        <label>noise<input type="range" id="regNoise" min="0" max="0.3" step="0.01" value="0.08"></label>
+        <button class="btn ghost" id="regNew">New data</button>
       </div>
-      <div class="readout" id="pReadout">accuracy: — · misclassified: —</div>
-      <div class="note"><b>What it is:</b> a linear classifier. It can only separate classes a straight line can split — the limitation that motivates hidden layers in the next lab.</div>
+      <div class="readout" id="regReadout">degree: 1 · R²: — · MSE: —</div>
+      <div class="note"><b>Least squares, solved live:</b> the fit is computed by the normal equations on the polynomial features. Degree 1 is simple linear regression; higher degrees are polynomial regression. Watch R² rise and the curve wiggle as degree climbs — the bias–variance trade-off, made visible.</div>
     </div>
   </div>
 </section>
 
-<!-- NN TRAINER -->
-<section class="band" id="trainer">
+<!-- CLASSIFICATION -->
+<section class="band" id="classification">
   <div class="wrap">
-    <div class="eyebrow">Multi-layer perceptron</div>
-    <h2>2 · Train a neural network, live</h2>
-    <p class="muted">Stack neurons into hidden layers and the network can bend the boundary into curves a single line never could. This is a real multi-layer perceptron trained with backpropagation and gradient descent, in pure JavaScript — watch the decision surface form and the loss fall as it learns a non-linearly-separable dataset.</p>
+    <div class="eyebrow">Supervised learning · discrete target</div>
+    <h2>2 · Classification — drawing the boundary</h2>
+    <p class="muted">Classification predicts a category. Each algorithm carves the feature space into regions a different way: KNN by nearest neighbours, logistic regression and SVM by a separating line, a decision tree by axis-aligned cuts, naive Bayes by probability. Pick an algorithm and a dataset and see the exact decision boundary each one draws on the same data.</p>
 
     <div class="lab">
-      <div class="labhead"><div class="num">2</div><h3>MLP + backpropagation</h3></div>
-      <div class="grid g2">
-        <div>
-          <div class="canvas-wrap"><canvas id="nnCanvas" height="300"></canvas></div>
-          <div class="muted" style="font-size:12px;text-align:center;margin-top:6px">decision surface + training data</div>
-        </div>
-        <div>
-          <div class="canvas-wrap"><canvas id="lossCanvas" height="300"></canvas></div>
-          <div class="muted" style="font-size:12px;text-align:center;margin-top:6px">training loss over epochs</div>
-        </div>
-      </div>
+      <div class="labhead"><div class="num">2</div><h3>Classification playground</h3></div>
+      <div class="canvas-wrap"><canvas id="clsCanvas" height="360"></canvas></div>
       <div class="controls">
-        <label>dataset
-          <select id="nnData" style="padding:6px;border-radius:7px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)">
-            <option value="moons">two moons</option>
-            <option value="xor">XOR</option>
-            <option value="circle">circle</option>
-            <option value="spiral">spiral</option>
+        <label>algorithm
+          <select id="clsAlgo">
+            <option value="knn">K-Nearest Neighbors</option>
+            <option value="logistic">Logistic Regression</option>
+            <option value="svm">SVM (linear)</option>
+            <option value="tree">Decision Tree</option>
+            <option value="bayes">Naive Bayes</option>
           </select>
         </label>
+        <label>dataset
+          <select id="clsData"><option value="blobs">two blobs</option><option value="moons">two moons</option><option value="circles">circles</option></select>
+        </label>
+        <label id="kWrap">k (neighbours)<input type="range" id="clsK" min="1" max="25" step="2" value="5"></label>
+        <button class="btn ghost" id="clsNew">New data</button>
+      </div>
+      <div class="readout" id="clsReadout">algorithm: KNN · training accuracy: —</div>
+      <div class="note"><b>Same data, different minds:</b> a straight-line model (logistic, linear SVM) can't bend around moons or circles, but KNN and a decision tree can — the reason the course teaches several algorithms rather than one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALGORITHM MAP -->
+<section class="band" id="map">
+  <div class="wrap">
+    <div class="eyebrow">The toolbox</div>
+    <h2>3 · The algorithm map</h2>
+    <p class="muted">The classical supervised-learning algorithms covered in the course, grouped by the kind of problem they solve. The two playgrounds above bring the highlighted ideas to life; the table is the full set.</p>
+    <table class="algos">
+      <tr><th>Algorithm</th><th>Family</th><th>What it does</th></tr>
+      <tr><td class="n">Linear Regression</td><td class="fam">Regression</td><td>Fits a straight line (or hyperplane for several inputs — multiple linear regression) by least squares.</td></tr>
+      <tr><td class="n">Polynomial Regression</td><td class="fam">Regression</td><td>Linear regression on polynomial features — a curved fit for non-linear trends.</td></tr>
+      <tr><td class="n">Support Vector Regression (SVR)</td><td class="fam">Regression</td><td>Fits within an ε-margin tube, robust to outliers; kernels allow non-linear fits.</td></tr>
+      <tr><td class="n">Decision Tree / Random Forest (reg.)</td><td class="fam">Regression</td><td>Piecewise-constant predictions from axis-aligned splits; the forest averages many trees.</td></tr>
+      <tr><td class="n">Logistic Regression</td><td class="fam">Classification</td><td>A linear boundary passed through a sigmoid to output class probabilities.</td></tr>
+      <tr><td class="n">K-Nearest Neighbors</td><td class="fam">Classification</td><td>Classifies a point by the majority label among its k closest neighbours — no training step.</td></tr>
+      <tr><td class="n">Support Vector Machine (SVM)</td><td class="fam">Classification</td><td>Finds the maximum-margin separating boundary; kernels bend it for non-linear data.</td></tr>
+      <tr><td class="n">Decision Tree</td><td class="fam">Classification</td><td>A tree of yes/no splits chosen to purify the classes (Gini / entropy).</td></tr>
+      <tr><td class="n">Random Forest</td><td class="fam">Classification</td><td>An ensemble of decision trees voting together — more accurate and less prone to overfit.</td></tr>
+      <tr><td class="n">Naive Bayes</td><td class="fam">Classification</td><td>Applies Bayes' theorem assuming features are independent; fast and strong on text.</td></tr>
+      <tr><td class="n">Data Preprocessing</td><td class="fam">Workflow</td><td>Cleaning, encoding categoricals, feature scaling and the train/test split — the step before any model.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- DEEP LEARNING -->
+<section class="band" id="deep">
+  <div class="wrap">
+    <div class="eyebrow">Beyond classical ML</div>
+    <h2>4 · Deep learning — networks that learn their own features</h2>
+    <p class="muted">Where classical models need hand-chosen features, neural networks learn them. Stacking neurons into hidden layers bends the boundary into any shape; convolutional layers do the same for images. Both demos below run and train for real, in the browser.</p>
+
+    <div class="lab">
+      <div class="labhead"><div class="num">4a</div><h3>Neural network trainer — MLP + backpropagation</h3></div>
+      <div class="grid g2">
+        <div><div class="canvas-wrap"><canvas id="nnCanvas" height="280"></canvas></div><div class="muted" style="font-size:12px;text-align:center;margin-top:6px">decision surface + data</div></div>
+        <div><div class="canvas-wrap"><canvas id="lossCanvas" height="280"></canvas></div><div class="muted" style="font-size:12px;text-align:center;margin-top:6px">training loss</div></div>
+      </div>
+      <div class="controls">
+        <label>dataset<select id="nnData"><option value="moons">two moons</option><option value="xor">XOR</option><option value="circle">circle</option><option value="spiral">spiral</option></select></label>
         <label>hidden neurons<input type="range" id="nnHidden" min="2" max="16" step="1" value="8"></label>
         <label>learning rate<input type="range" id="nnLr" min="0.01" max="1" step="0.01" value="0.30"></label>
-        <button class="btn" id="nnStart">Train</button>
-        <button class="btn ghost" id="nnStop">Stop</button>
-        <button class="btn ghost" id="nnReset">Reset</button>
+        <button class="btn" id="nnStart">Train</button><button class="btn ghost" id="nnStop">Stop</button><button class="btn ghost" id="nnReset">Reset</button>
       </div>
       <div class="readout" id="nnReadout">epoch: 0 · loss: — · accuracy: —</div>
-      <div class="note"><b>Real training:</b> forward pass → cross-entropy loss → backprop the gradients → update every weight. One hidden layer with <code>tanh</code> activations; the architecture and learning rate are yours to change.</div>
+      <div class="note"><b>Real training:</b> forward pass → cross-entropy loss → backprop → weight update, one hidden layer of <code>tanh</code> units.</div>
     </div>
-  </div>
-</section>
-
-<!-- CNN -->
-<section class="band" id="cnn">
-  <div class="wrap">
-    <div class="eyebrow">Convolutional networks</div>
-    <h2>3 · Convolution — how a CNN sees</h2>
-    <p class="muted">Images are too big to feed into a dense network pixel-by-pixel. A convolutional layer slides a small kernel across the image, computing a weighted sum at each position to build a feature map that reacts to edges, textures and shapes. Pick a kernel and watch the feature map it produces — the same operation that powers every CNN.</p>
 
     <div class="lab">
-      <div class="labhead"><div class="num">3</div><h3>Interactive convolution</h3></div>
+      <div class="labhead"><div class="num">4b</div><h3>Convolution — how a CNN sees</h3></div>
       <div class="grid g3" style="align-items:start">
-        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">input</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnIn" height="180"></canvas></div></div>
-        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">kernel (3×3)</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnK" height="180"></canvas></div></div>
-        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">feature map</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnOut" height="180"></canvas></div></div>
+        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">input</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnIn" height="170"></canvas></div></div>
+        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">kernel (3×3)</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnK" height="170"></canvas></div></div>
+        <div><div class="muted" style="font-size:12px;text-align:center;margin-bottom:6px">feature map</div><div class="canvas-wrap" style="padding:8px"><canvas id="cnnOut" height="170"></canvas></div></div>
       </div>
       <div class="controls">
-        <label>kernel
-          <select id="cnnKernel" style="padding:6px;border-radius:7px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)">
-            <option value="edge">edge detect</option>
-            <option value="sobelx">Sobel X (vertical edges)</option>
-            <option value="sobely">Sobel Y (horizontal edges)</option>
-            <option value="sharpen">sharpen</option>
-            <option value="blur">blur (box)</option>
-            <option value="emboss">emboss</option>
-          </select>
-        </label>
-        <label>input<select id="cnnInput" style="padding:6px;border-radius:7px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)">
-          <option value="shape">shape</option><option value="cross">cross</option><option value="diag">diagonal</option>
-        </select></label>
+        <label>kernel<select id="cnnKernel"><option value="edge">edge detect</option><option value="sobelx">Sobel X</option><option value="sobely">Sobel Y</option><option value="sharpen">sharpen</option><option value="blur">blur</option><option value="emboss">emboss</option></select></label>
+        <label>input<select id="cnnInput"><option value="shape">shape</option><option value="cross">cross</option><option value="diag">diagonal</option></select></label>
       </div>
-      <div class="note"><b>Stacked, these become features:</b> early layers learn edge kernels like these on their own; deeper layers combine them into textures, then parts, then objects. Pooling shrinks the map between layers.</div>
+      <div class="note"><b>Stacked, these become features:</b> a CNN learns kernels like these on its own, then combines them into textures, parts and objects.</div>
     </div>
   </div>
 </section>
 
-<!-- CLOUD -->
-<section class="band" id="cloud">
+<!-- ML SECURITY -->
+<section class="band" id="security">
   <div class="wrap">
-    <div class="eyebrow">Cloud &amp; Infrastructure-as-Code</div>
-    <h2>4 · Shipping it — the cloud side</h2>
-    <p class="muted">A trained model is only useful once it runs reliably for other people. This half of the semester covers packaging workloads in containers, declaring infrastructure as code so it is reproducible, orchestrating at scale, and automating the path from commit to deployment — across more than one cloud.</p>
-
+    <div class="eyebrow">Applied machine learning</div>
+    <h2>5 · ML for security</h2>
+    <p class="muted">The same algorithms, pointed at security problems — where the dataset is traffic or email instead of flowers, and a misclassification is a missed attack. Two classic benchmarks from the course.</p>
     <div class="grid g2" style="margin-top:20px">
-      <div class="card"><h3>🐳 Containers — Docker</h3><p class="muted" style="font-size:14px">Package the app and its exact dependencies into an image that runs identically on any host. The unit every later layer builds on.</p></div>
-      <div class="card"><h3>📐 Terraform — IaC</h3><p class="muted" style="font-size:14px">Declare cloud resources in version-controlled code. <code>plan</code> shows the diff, <code>apply</code> makes reality match — reproducible, reviewable, destroyable.</p></div>
-      <div class="card"><h3>☸ Kubernetes</h3><p class="muted" style="font-size:14px">Orchestrate containers across machines: scaling, self-healing, rolling updates and service discovery from declarative manifests.</p></div>
-      <div class="card"><h3>☁ Multi-cloud</h3><p class="muted" style="font-size:14px">The same patterns applied across <b>AWS</b>, <b>GCP</b> and <b>Oracle Cloud</b> — portability over lock-in, with hardening at each layer.</p></div>
+      <div class="card"><h3>🛡️ Intrusion detection — KDD Cup 99</h3><p class="muted" style="font-size:14px">The canonical network-intrusion dataset: connection records labelled normal or one of several attack classes. A supervised classifier (decision tree, random forest, naive Bayes) learns to flag malicious connections from features like protocol, service, bytes and flags.</p></div>
+      <div class="card"><h3>🎣 Phishing email detection</h3><p class="muted" style="font-size:14px">Labelled phishing-vs-legitimate email features feed a binary classifier. Logistic regression and naive Bayes are strong, fast baselines; the pipeline is preprocessing → train/test split → fit → evaluate (precision / recall).</p></div>
     </div>
-
-    <div class="lab">
-      <div class="labhead"><div class="num">4</div><h3>A secured CI/CD pipeline</h3></div>
-      <p class="muted" style="font-size:14px">The DevSecOps path a change takes from commit to production, with security gates built in rather than bolted on. Press play to step through it.</p>
-      <div class="pipe" id="pipe">
-        <div class="step" data-i="0"><div class="k">① Commit</div><div class="s">push to Git; secrets scan</div></div>
-        <div class="step" data-i="1"><div class="k">② SAST</div><div class="s">SonarQube static analysis</div></div>
-        <div class="step" data-i="2"><div class="k">③ Build</div><div class="s">Docker image + SBOM</div></div>
-        <div class="step" data-i="3"><div class="k">④ Scan</div><div class="s">image CVE scan (Trivy)</div></div>
-        <div class="step" data-i="4"><div class="k">⑤ IaC</div><div class="s">Terraform plan + policy</div></div>
-        <div class="step" data-i="5"><div class="k">⑥ Deploy</div><div class="s">K8s rolling update</div></div>
-      </div>
-      <div class="controls"><button class="btn" id="pipePlay">▶ Run pipeline</button></div>
-      <div class="note"><b>DevSecOps in one line:</b> every stage can fail the build — a leaked secret, a critical CVE, or a Terraform change that violates policy stops the release before it ships.</div>
-    </div>
+    <div class="note" style="margin-top:16px"><b>Why it matters:</b> signatures catch known attacks; a trained classifier generalises to variants it has never seen — the bridge from this module into the security track.</div>
   </div>
 </section>
 
@@ -280,31 +259,20 @@
 <section class="band" id="projects">
   <div class="wrap">
     <div class="eyebrow">Applied work</div>
-    <h2>5 · Projects — the concepts in production</h2>
-    <p class="muted">Two research-grade projects where these foundations do real work: one applies deep learning to a security-detection problem, the other uses reinforcement learning to drive an API fuzzer.</p>
-
+    <h2>6 · Projects</h2>
+    <p class="muted">Two research-grade projects taking these foundations further: deep learning on a detection problem, and reinforcement learning driving a security tool.</p>
     <div class="grid g2" style="margin-top:20px">
       <div class="proj">
         <div class="top"><div class="t">Network Steganography Detection</div><div class="tagrow"><span class="pill">CNN-LSTM</span><span class="pill">PyTorch</span><span class="pill">Deep Learning</span></div></div>
-        <div class="body">
-          <p class="muted" style="font-size:14px">Deep-learning models that detect data hidden inside network traffic — where covert channels encode information in packet timing and structure that signatures miss.</p>
-          <ul>
-            <li>CNN-LSTM architecture: convolutional layers read local packet features, recurrent layers model the sequence over time.</li>
-            <li>Time-window packet analysis for extraction of the hidden payload once a covert channel is flagged.</li>
-            <li>Combines the convolution and sequence ideas from this module on a real detection task.</li>
-          </ul>
-        </div>
+        <div class="body"><p class="muted" style="font-size:14px">Deep-learning models detecting data hidden inside network traffic, where covert channels evade signatures.</p>
+          <ul><li>CNN-LSTM: convolutional layers read local packet features, recurrent layers model the sequence.</li>
+          <li>Time-window packet analysis extracts the hidden payload once a channel is flagged.</li></ul></div>
       </div>
       <div class="proj">
         <div class="top"><div class="t">Smart API Payload Mutator</div><div class="tagrow"><span class="pill">Reinforcement Learning</span><span class="pill">Python</span><span class="pill">API Fuzzing</span></div></div>
-        <div class="body">
-          <p class="muted" style="font-size:14px">An API fuzzer that learns. A reinforcement-learning agent mutates request payloads and is rewarded for responses that signal a vulnerability, steering the search toward weak spots instead of brute force.</p>
-          <ul>
-            <li>RL loop: the agent mutates a payload, observes the target's response, and updates its policy from the reward.</li>
-            <li>Two iterations — a baseline and a research-grade v2 with a measured comparison of the two.</li>
-            <li>Shows ML driving an offensive-security tool, not just classifying data.</li>
-          </ul>
-        </div>
+        <div class="body"><p class="muted" style="font-size:14px">A reinforcement-learning agent mutates API payloads and is rewarded for responses that signal a vulnerability.</p>
+          <ul><li>RL loop: mutate → observe the response → update the policy from the reward.</li>
+          <li>A baseline and a research-grade v2, with a measured comparison of the two.</li></ul></div>
       </div>
     </div>
     <div class="note" style="margin-top:20px"><b>Scope &amp; ethics:</b> all security work was carried out in authorized academic lab environments, against systems built for the exercise.</div>
@@ -313,198 +281,138 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Machine Learning &amp; Cloud</b> — Semester 6 module · part of the 4NGEL0-bit portfolio.</p>
+    <p><b>Machine &amp; Deep Learning</b> — part of the 4NGEL0-bit portfolio.</p>
     <p style="margin-top:6px">Everything on this page runs locally in your browser. Built by <b>G.M.I</b> · MIT licensed.</p>
     <p style="margin-top:10px" class="muted">Tip: press <span class="kbd">T</span> to toggle light / dark.</p>
   </div>
 </footer>
 
 <script>
-/* ============ THEME ============ */
-(function(){
-  const root = document.documentElement, btn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('s6-theme'); if (saved) root.setAttribute('data-theme', saved);
-  function toggle(){ const t = root.getAttribute('data-theme')==='dark'?'light':'dark'; root.setAttribute('data-theme',t); localStorage.setItem('s6-theme',t); redrawAll(); }
-  btn.addEventListener('click', toggle);
-  document.addEventListener('keydown', e=>{ if(e.key==='t'||e.key==='T'){ if(!/input|select|textarea/i.test(document.activeElement.tagName)) toggle(); }});
+(function(){ const root=document.documentElement, btn=document.getElementById('themeBtn');
+  const s=localStorage.getItem('mdl-theme'); if(s)root.setAttribute('data-theme',s);
+  function tog(){ const t=root.getAttribute('data-theme')==='dark'?'light':'dark'; root.setAttribute('data-theme',t); localStorage.setItem('mdl-theme',t); redrawAll(); }
+  btn.addEventListener('click',tog);
+  document.addEventListener('keydown',e=>{ if((e.key==='t'||e.key==='T')&&!/input|select|textarea/i.test(document.activeElement.tagName))tog(); });
 })();
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-function fitCanvas(c){ const r=c.getBoundingClientRect(); const d=window.devicePixelRatio||1; c.width=r.width*d; c.height=(c.getAttribute('height')||300)*d; const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {x, w:r.width, h:+(c.getAttribute('height')||300)}; }
-let redrawFns = [];
-function redrawAll(){ redrawFns.forEach(f=>{ try{f();}catch(e){} }); }
+function fitCanvas(c){ const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1; c.width=r.width*d; c.height=(+c.getAttribute('height')||300)*d; const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {x,w:r.width,h:(+c.getAttribute('height')||300)}; }
+let redrawFns=[]; function redrawAll(){ redrawFns.forEach(f=>{try{f();}catch(e){}}); }
 
-/* ============ 1 · PERCEPTRON ============ */
+/* ---------- 1 · REGRESSION ---------- */
 (function(){
-  const canvas=document.getElementById('perceptronCanvas');
-  const W1=document.getElementById('pW1'),W2=document.getElementById('pW2'),B=document.getElementById('pB');
-  const out=document.getElementById('pReadout');
+  const c=document.getElementById('regCanvas'), deg=document.getElementById('regDeg'), noise=document.getElementById('regNoise'), out=document.getElementById('regReadout');
   let pts=[];
-  function gen(){ pts=[]; for(let i=0;i<60;i++){ const x=Math.random(),y=Math.random();
-    const label=(x*1.4 - y + (Math.random()-.5)*.25) > .2 ? 1 : 0; pts.push({x,y,label}); } }
-  gen();
-  function toPx(w,h,x,y){ return [40+x*(w-60), h-30-y*(h-60)]; }
+  function gen(){ pts=[]; const nz=+noise.value; for(let i=0;i<40;i++){ const x=i/39; const y=0.5+0.35*Math.sin(x*4.5)+ (Math.random()-.5)*nz*2; pts.push({x,y}); } }
+  function fit(d){
+    const n=d+1, X=pts.map(p=>{const r=[];for(let k=0;k<n;k++)r.push(Math.pow(p.x,k));return r;}), y=pts.map(p=>p.y);
+    const A=Array.from({length:n},()=>new Array(n).fill(0)), b=new Array(n).fill(0);
+    for(let i=0;i<pts.length;i++){ for(let a=0;a<n;a++){ b[a]+=X[i][a]*y[i]; for(let c2=0;c2<n;c2++)A[a][c2]+=X[i][a]*X[i][c2]; } }
+    for(let a=0;a<n;a++)A[a][a]+=1e-6;
+    for(let i=0;i<n;i++){ let piv=A[i][i]; for(let j=i+1;j<n;j++){ const f=A[j][i]/piv; for(let k=i;k<n;k++)A[j][k]-=f*A[i][k]; b[j]-=f*b[i]; } }
+    const w=new Array(n).fill(0); for(let i=n-1;i>=0;i--){ let s=b[i]; for(let k=i+1;k<n;k++)s-=A[i][k]*w[k]; w[i]=s/A[i][i]; }
+    return w;
+  }
+  function predict(w,x){ let s=0; for(let k=0;k<w.length;k++)s+=w[k]*Math.pow(x,k); return s; }
   function draw(){
-    const {x:g,w,h}=fitCanvas(canvas);
-    g.clearRect(0,0,w,h);
-    const w1=+W1.value,w2=+W2.value,b=+B.value;
-    for(let px=0;px<w;px+=6){ for(let py=0;py<h;py+=6){
-      const nx=(px-40)/(w-60), ny=(h-30-py)/(h-60);
-      const s=w1*nx+w2*ny+b;
-      g.fillStyle = s>0 ? 'color-mix(in srgb, '+cssVar('--accent')+' 10%, transparent)' : 'color-mix(in srgb, '+cssVar('--accent3')+' 10%, transparent)';
-      g.fillRect(px,py,6,6);
-    }}
-    g.strokeStyle=cssVar('--ink'); g.lineWidth=2; g.beginPath();
-    let first=true;
-    for(let nx=-0.1;nx<=1.1;nx+=0.02){ const ny=-(w1*nx+b)/(w2||1e-6); const [X,Y]=toPx(w,h,nx,ny); if(ny<-0.2||ny>1.2)continue; if(first){g.moveTo(X,Y);first=false;}else g.lineTo(X,Y);} g.stroke();
-    let correct=0;
-    pts.forEach(p=>{ const s=w1*p.x+w2*p.y+b; const pred=s>0?1:0; if(pred===p.label)correct++;
-      const [X,Y]=toPx(w,h,p.x,p.y); g.beginPath(); g.arc(X,Y,5,0,7);
-      g.fillStyle=p.label?cssVar('--accent'):cssVar('--accent3'); g.fill();
-      g.lineWidth=2; g.strokeStyle = pred===p.label? 'transparent' : cssVar('--bad'); g.stroke();
-    });
-    const acc=(correct/pts.length*100).toFixed(0);
-    out.innerHTML='accuracy: <b>'+acc+'%</b> · misclassified: <b>'+(pts.length-correct)+'</b> · line: <b>'+(+W1.value).toFixed(2)+'·x + '+(+W2.value).toFixed(2)+'·y + '+(+B.value).toFixed(2)+'</b>';
+    const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const pad=28;
+    const X=x=>pad+x*(w-2*pad), Y=y=>h-pad-y*(h-2*pad);
+    g.strokeStyle=cssVar('--line'); g.lineWidth=1; g.strokeRect(pad,pad,w-2*pad,h-2*pad);
+    const coef=fit(+deg.value);
+    g.strokeStyle=cssVar('--accent2'); g.lineWidth=2.5; g.beginPath();
+    for(let i=0;i<=120;i++){ const x=i/120, y=predict(coef,x); if(i)g.lineTo(X(x),Y(Math.max(-0.2,Math.min(1.2,y)))); else g.moveTo(X(x),Y(y)); } g.stroke();
+    let sse=0, sst=0; const my=pts.reduce((a,p)=>a+p.y,0)/pts.length;
+    pts.forEach(p=>{ const yh=predict(coef,p.x); sse+=(p.y-yh)**2; sst+=(p.y-my)**2;
+      g.beginPath(); g.arc(X(p.x),Y(p.y),4,0,7); g.fillStyle=cssVar('--accent'); g.fill(); });
+    const r2=1-sse/sst, mse=sse/pts.length;
+    out.innerHTML='degree: <b>'+deg.value+'</b> · R²: <b>'+r2.toFixed(3)+'</b> · MSE: <b>'+mse.toFixed(4)+'</b>';
   }
-  [W1,W2,B].forEach(s=>s.addEventListener('input',draw));
-  document.getElementById('pReset').addEventListener('click',()=>{gen();draw();});
-  document.getElementById('pTrain').addEventListener('click',()=>{
-    let w1=+W1.value,w2=+W2.value,b=+B.value; const lr=0.1;
-    for(let ep=0;ep<40;ep++){ pts.forEach(p=>{ const s=w1*p.x+w2*p.y+b; const pred=s>0?1:0; const err=p.label-pred;
-      w1+=lr*err*p.x; w2+=lr*err*p.y; b+=lr*err; }); }
-    W1.value=Math.max(-3,Math.min(3,w1)); W2.value=Math.max(-3,Math.min(3,w2)); B.value=Math.max(-3,Math.min(3,b)); draw();
-  });
-  redrawFns.push(draw); window.addEventListener('resize',draw); setTimeout(draw,60);
+  deg.addEventListener('input',draw); noise.addEventListener('input',()=>{gen();draw();}); document.getElementById('regNew').addEventListener('click',()=>{gen();draw();});
+  redrawFns.push(draw); window.addEventListener('resize',draw); gen(); setTimeout(draw,60);
 })();
 
-/* ============ 2 · MLP TRAINER ============ */
+/* ---------- 2 · CLASSIFICATION ---------- */
 (function(){
-  const nnC=document.getElementById('nnCanvas'), lossC=document.getElementById('lossCanvas');
-  const out=document.getElementById('nnReadout');
-  const dataSel=document.getElementById('nnData'), hSlider=document.getElementById('nnHidden'), lrSlider=document.getElementById('nnLr');
-  let data=[], net=null, epoch=0, losses=[], raf=null;
-
-  function makeData(kind){
-    const d=[]; const n=120;
-    for(let i=0;i<n;i++){
-      let x,y,l;
-      if(kind==='moons'){ const t=Math.PI*Math.random(), r=1+(Math.random()-.5)*.3; if(i%2){ x=Math.cos(t)*r; y=Math.sin(t)*r-.3; l=0;} else { x=1-Math.cos(t)*r; y=-Math.sin(t)*r+.3; l=1;} x=x/3+.3; y=y/3+.5; }
-      else if(kind==='xor'){ x=Math.random(); y=Math.random(); l=((x>.5)!==(y>.5))?1:0; }
-      else if(kind==='circle'){ x=Math.random(); y=Math.random(); const dx=x-.5,dy=y-.5; l=(dx*dx+dy*dy<0.045)?1:0; }
-      else { const t=i/n*4*Math.PI, r=i/n*.45; const s=i%2?1:-1; x=.5+s*Math.cos(t)*r+(Math.random()-.5)*.04; y=.5+s*Math.sin(t)*r+(Math.random()-.5)*.04; l=i%2; }
-      d.push({x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y)),l});
+  const c=document.getElementById('clsCanvas'), algoS=document.getElementById('clsAlgo'), dataS=document.getElementById('clsData'), kS=document.getElementById('clsK'), kWrap=document.getElementById('kWrap'), out=document.getElementById('clsReadout');
+  let pts=[];
+  function gen(){ pts=[]; const kind=dataS.value;
+    for(let i=0;i<80;i++){ let x,y,l;
+      if(kind==='blobs'){ const cl=i%2; x=(cl?0.33:0.66)+(Math.random()-.5)*0.28; y=(cl?0.38:0.62)+(Math.random()-.5)*0.28; l=cl; }
+      else if(kind==='moons'){ const t=Math.PI*Math.random(); if(i%2){x=0.3+Math.cos(t)*0.26; y=0.58-Math.sin(t)*0.26; l=0;} else {x=0.5-Math.cos(t)*0.26; y=0.42+Math.sin(t)*0.26; l=1;} x+=(Math.random()-.5)*0.05; y+=(Math.random()-.5)*0.05; }
+      else { const t=Math.random()*7, r=(i%2)?0.12+Math.random()*0.06:0.28+Math.random()*0.07; x=0.5+Math.cos(t)*r; y=0.5+Math.sin(t)*r; l=i%2; }
+      pts.push({x:Math.max(0.02,Math.min(.98,x)),y:Math.max(0.02,Math.min(.98,y)),l});
     }
-    return d;
   }
-  function initNet(H){
-    const rand=()=> (Math.random()-.5)*1.4;
-    return { W1:Array.from({length:H},()=>[rand(),rand()]), b1:Array.from({length:H},()=>0),
-             W2:Array.from({length:H},()=>rand()), b2:0, H };
+  function knn(k){ return (x,y)=>{ const d=pts.map(p=>({d:(p.x-x)**2+(p.y-y)**2,l:p.l})).sort((a,b)=>a.d-b.d).slice(0,k); return d.reduce((a,p)=>a+p.l,0)>k/2?1:0; }; }
+  function logistic(){ let w0=0,w1=0,b=0; for(let e=0;e<300;e++){ let g0=0,g1=0,gb=0; pts.forEach(p=>{ const z=w0*p.x+w1*p.y+b, pr=1/(1+Math.exp(-z)), er=pr-p.l; g0+=er*p.x; g1+=er*p.y; gb+=er; }); const m=pts.length,lr=0.5; w0-=lr*g0/m; w1-=lr*g1/m; b-=lr*gb/m; } return (x,y)=> (w0*x+w1*y+b)>0?1:0; }
+  function svm(){ let w0=0,w1=0,b=0; const C=1; for(let e=0;e<300;e++){ pts.forEach(p=>{ const yi=p.l?1:-1, m=yi*(w0*p.x+w1*p.y+b), lr=0.02; if(m<1){ w0+=lr*(C*yi*p.x-0.01*w0); w1+=lr*(C*yi*p.y-0.01*w1); b+=lr*C*yi; } else { w0-=lr*0.01*w0; w1-=lr*0.01*w1; } }); } return (x,y)=> (w0*x+w1*y+b)>0?1:0; }
+  function bayes(){ const cls=[0,1].map(L=>{ const g=pts.filter(p=>p.l===L); const mx=g.reduce((a,p)=>a+p.x,0)/g.length, my=g.reduce((a,p)=>a+p.y,0)/g.length;
+      const vx=g.reduce((a,p)=>a+(p.x-mx)**2,0)/g.length+1e-4, vy=g.reduce((a,p)=>a+(p.y-my)**2,0)/g.length+1e-4; return {mx,my,vx,vy,prior:g.length/pts.length}; });
+    const lp=(c2,x,y)=> Math.log(c2.prior)-0.5*(((x-c2.mx)**2)/c2.vx+Math.log(c2.vx))-0.5*(((y-c2.my)**2)/c2.vy+Math.log(c2.vy));
+    return (x,y)=> lp(cls[1],x,y)>lp(cls[0],x,y)?1:0; }
+  function tree(){
+    function gini(g){ if(!g.length)return 0; const p=g.reduce((a,q)=>a+q.l,0)/g.length; return 1-p*p-(1-p)*(1-p); }
+    function build(g,depth){ if(depth>=4||g.length<4||gini(g)<0.05){ const p=g.reduce((a,q)=>a+q.l,0)/(g.length||1); return {leaf:p>0.5?1:0}; }
+      let best=null; ['x','y'].forEach(f=>{ for(let t=0.05;t<1;t+=0.05){ const L=g.filter(q=>q[f]<t),R=g.filter(q=>q[f]>=t); if(!L.length||!R.length)continue; const imp=(L.length*gini(L)+R.length*gini(R))/g.length; if(!best||imp<best.imp)best={f,t,imp,L,R}; } });
+      if(!best){ const p=g.reduce((a,q)=>a+q.l,0)/g.length; return {leaf:p>0.5?1:0}; }
+      return {f:best.f,t:best.t,l:build(best.L,depth+1),r:build(best.R,depth+1)}; }
+    const root=build(pts,0); function pred(n,x,y){ if('leaf'in n)return n.leaf; return (n.f==='x'?x:y)<n.t?pred(n.l,x,y):pred(n.r,x,y); } return (x,y)=>pred(root,x,y); }
+  function getClf(){ const a=algoS.value; if(a==='knn')return knn(+kS.value); if(a==='logistic')return logistic(); if(a==='svm')return svm(); if(a==='bayes')return bayes(); return tree(); }
+  function draw(){
+    kWrap.style.display = algoS.value==='knn'?'flex':'none';
+    const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const clf=getClf(); const step=6;
+    for(let px=0;px<w;px+=step){ for(let py=0;py<h;py+=step){ const pr=clf(px/w,py/h);
+      g.fillStyle = pr? 'color-mix(in srgb, '+cssVar('--accent')+' 16%, transparent)':'color-mix(in srgb, '+cssVar('--accent3')+' 16%, transparent)'; g.fillRect(px,py,step,step); } }
+    let correct=0; pts.forEach(p=>{ if(clf(p.x,p.y)===p.l)correct++; g.beginPath(); g.arc(p.x*w,p.y*h,4.5,0,7); g.fillStyle=p.l?cssVar('--accent'):cssVar('--accent3'); g.fill(); g.lineWidth=1.3; g.strokeStyle=cssVar('--bg'); g.stroke(); });
+    const names={knn:'KNN',logistic:'Logistic Regression',svm:'SVM (linear)',tree:'Decision Tree',bayes:'Naive Bayes'};
+    out.innerHTML='algorithm: <b>'+names[algoS.value]+'</b> · training accuracy: <b>'+(correct/pts.length*100).toFixed(1)+'%</b>';
   }
-  const tanh=Math.tanh, sig=z=>1/(1+Math.exp(-z));
-  function forward(net,x,y){
-    const h=new Array(net.H), a=new Array(net.H);
-    for(let j=0;j<net.H;j++){ const z=net.W1[j][0]*x+net.W1[j][1]*y+net.b1[j]; h[j]=z; a[j]=tanh(z); }
-    let z2=net.b2; for(let j=0;j<net.H;j++) z2+=net.W2[j]*a[j];
-    return {a,h,p:sig(z2)};
-  }
-  function trainStep(){
-    const lr=+lrSlider.value; let loss=0, correct=0;
-    const gW1=net.W1.map(()=>[0,0]), gb1=new Array(net.H).fill(0), gW2=new Array(net.H).fill(0); let gb2=0;
-    data.forEach(d=>{
-      const {a,h,p}=forward(net,d.x,d.y);
-      const err=p-d.l; loss += -(d.l*Math.log(p+1e-9)+(1-d.l)*Math.log(1-p+1e-9));
-      if((p>.5?1:0)===d.l) correct++;
-      gb2+=err; for(let j=0;j<net.H;j++){ gW2[j]+=err*a[j];
-        const dh=err*net.W2[j]*(1-a[j]*a[j]); gW1[j][0]+=dh*d.x; gW1[j][1]+=dh*d.y; gb1[j]+=dh; }
-    });
-    const m=data.length;
-    for(let j=0;j<net.H;j++){ net.W2[j]-=lr*gW2[j]/m; net.W1[j][0]-=lr*gW1[j][0]/m; net.W1[j][1]-=lr*gW1[j][1]/m; net.b1[j]-=lr*gb1[j]/m; }
-    net.b2-=lr*gb2/m;
-    return {loss:loss/m, acc:correct/m};
-  }
-  function drawNet(){
-    const {x:g,w,h}=fitCanvas(nnC); g.clearRect(0,0,w,h);
-    if(net){ const step=7; for(let px=0;px<w;px+=step){ for(let py=0;py<h;py+=step){
-      const nx=px/w, ny=1-py/h; const {p}=forward(net,nx,ny);
-      g.fillStyle = p>.5 ? 'color-mix(in srgb, '+cssVar('--accent')+' '+Math.round((p-.5)*80+8)+'%, transparent)'
-                         : 'color-mix(in srgb, '+cssVar('--accent3')+' '+Math.round((.5-p)*80+8)+'%, transparent)';
-      g.fillRect(px,py,step,step);
-    }}}
-    data.forEach(d=>{ g.beginPath(); g.arc(d.x*w,(1-d.y)*h,4,0,7); g.fillStyle=d.l?cssVar('--accent'):cssVar('--accent3');
-      g.fill(); g.lineWidth=1.2; g.strokeStyle=cssVar('--bg'); g.stroke(); });
-  }
-  function drawLoss(){
-    const {x:g,w,h}=fitCanvas(lossC); g.clearRect(0,0,w,h);
-    g.strokeStyle=cssVar('--line'); g.lineWidth=1; g.beginPath(); g.moveTo(34,8); g.lineTo(34,h-22); g.lineTo(w-8,h-22); g.stroke();
-    g.fillStyle=cssVar('--muted'); g.font='11px JetBrains Mono'; g.fillText('loss',4,16);
-    if(losses.length<2)return; const max=Math.max(...losses,0.7), n=losses.length;
-    g.strokeStyle=cssVar('--accent2'); g.lineWidth=2; g.beginPath();
-    losses.forEach((l,i)=>{ const X=34+(i/(n-1))*(w-46), Y=(h-22)-(l/max)*(h-34); i?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke();
-    g.fillStyle=cssVar('--muted'); g.fillText(max.toFixed(2),4,30);
-  }
-  function loop(){
-    for(let k=0;k<3;k++){ const {loss,acc}=trainStep(); epoch++; losses.push(loss); if(losses.length>400)losses.shift();
-      out.innerHTML='epoch: <b>'+epoch+'</b> · loss: <b>'+loss.toFixed(4)+'</b> · accuracy: <b>'+(acc*100).toFixed(1)+'%</b>'; }
-    drawNet(); drawLoss(); raf=requestAnimationFrame(loop);
-  }
+  algoS.addEventListener('change',draw); kS.addEventListener('input',draw); dataS.addEventListener('change',()=>{gen();draw();}); document.getElementById('clsNew').addEventListener('click',()=>{gen();draw();});
+  redrawFns.push(draw); window.addEventListener('resize',draw); gen(); setTimeout(draw,70);
+})();
+
+/* ---------- 4a · MLP TRAINER ---------- */
+(function(){
+  const nnC=document.getElementById('nnCanvas'),lossC=document.getElementById('lossCanvas'),out=document.getElementById('nnReadout');
+  const dataSel=document.getElementById('nnData'),hSlider=document.getElementById('nnHidden'),lrSlider=document.getElementById('nnLr');
+  let data=[],net=null,epoch=0,losses=[],raf=null;
+  function makeData(kind){ const d=[],n=120; for(let i=0;i<n;i++){ let x,y,l;
+    if(kind==='moons'){ const t=Math.PI*Math.random(),r=1+(Math.random()-.5)*.3; if(i%2){x=Math.cos(t)*r;y=Math.sin(t)*r-.3;l=0;}else{x=1-Math.cos(t)*r;y=-Math.sin(t)*r+.3;l=1;} x=x/3+.3;y=y/3+.5; }
+    else if(kind==='xor'){ x=Math.random();y=Math.random();l=((x>.5)!==(y>.5))?1:0; }
+    else if(kind==='circle'){ x=Math.random();y=Math.random();const dx=x-.5,dy=y-.5;l=(dx*dx+dy*dy<0.045)?1:0; }
+    else { const t=i/n*4*Math.PI,r=i/n*.45,s=i%2?1:-1; x=.5+s*Math.cos(t)*r+(Math.random()-.5)*.04;y=.5+s*Math.sin(t)*r+(Math.random()-.5)*.04;l=i%2; }
+    d.push({x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y)),l}); } return d; }
+  function initNet(H){ const rnd=()=>(Math.random()-.5)*1.4; return {W1:Array.from({length:H},()=>[rnd(),rnd()]),b1:new Array(H).fill(0),W2:Array.from({length:H},()=>rnd()),b2:0,H}; }
+  const tanh=Math.tanh,sig=z=>1/(1+Math.exp(-z));
+  function fwd(net,x,y){ const a=new Array(net.H); for(let j=0;j<net.H;j++)a[j]=tanh(net.W1[j][0]*x+net.W1[j][1]*y+net.b1[j]); let z=net.b2; for(let j=0;j<net.H;j++)z+=net.W2[j]*a[j]; return {a,p:sig(z)}; }
+  function step(){ const lr=+lrSlider.value; let loss=0,ok=0; const gW1=net.W1.map(()=>[0,0]),gb1=new Array(net.H).fill(0),gW2=new Array(net.H).fill(0); let gb2=0;
+    data.forEach(d=>{ const {a,p}=fwd(net,d.x,d.y); const er=p-d.l; loss+=-(d.l*Math.log(p+1e-9)+(1-d.l)*Math.log(1-p+1e-9)); if((p>.5?1:0)===d.l)ok++;
+      gb2+=er; for(let j=0;j<net.H;j++){ gW2[j]+=er*a[j]; const dh=er*net.W2[j]*(1-a[j]*a[j]); gW1[j][0]+=dh*d.x; gW1[j][1]+=dh*d.y; gb1[j]+=dh; } });
+    const m=data.length; for(let j=0;j<net.H;j++){ net.W2[j]-=lr*gW2[j]/m; net.W1[j][0]-=lr*gW1[j][0]/m; net.W1[j][1]-=lr*gW1[j][1]/m; net.b1[j]-=lr*gb1[j]/m; } net.b2-=lr*gb2/m;
+    return {loss:loss/m,acc:ok/m}; }
+  function drawNet(){ const {x:g,w,h}=fitCanvas(nnC); g.clearRect(0,0,w,h); if(net){ const s=7; for(let px=0;px<w;px+=s)for(let py=0;py<h;py+=s){ const {p}=fwd(net,px/w,1-py/h);
+    g.fillStyle=p>.5?'color-mix(in srgb, '+cssVar('--accent')+' '+Math.round((p-.5)*80+8)+'%, transparent)':'color-mix(in srgb, '+cssVar('--accent3')+' '+Math.round((.5-p)*80+8)+'%, transparent)'; g.fillRect(px,py,s,s); } }
+    data.forEach(d=>{ g.beginPath(); g.arc(d.x*w,(1-d.y)*h,4,0,7); g.fillStyle=d.l?cssVar('--accent'):cssVar('--accent3'); g.fill(); g.lineWidth=1.1; g.strokeStyle=cssVar('--bg'); g.stroke(); }); }
+  function drawLoss(){ const {x:g,w,h}=fitCanvas(lossC); g.clearRect(0,0,w,h); g.strokeStyle=cssVar('--line'); g.beginPath(); g.moveTo(34,8); g.lineTo(34,h-22); g.lineTo(w-8,h-22); g.stroke();
+    g.fillStyle=cssVar('--muted'); g.font='11px JetBrains Mono'; g.fillText('loss',4,16); if(losses.length<2)return; const mx=Math.max(...losses,0.7),n=losses.length;
+    g.strokeStyle=cssVar('--accent2'); g.lineWidth=2; g.beginPath(); losses.forEach((l,i)=>{ const X=34+(i/(n-1))*(w-46),Y=(h-22)-(l/mx)*(h-34); i?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke(); g.fillStyle=cssVar('--muted'); g.fillText(mx.toFixed(2),4,30); }
+  function loop(){ for(let k=0;k<3;k++){ const {loss,acc}=step(); epoch++; losses.push(loss); if(losses.length>400)losses.shift(); out.innerHTML='epoch: <b>'+epoch+'</b> · loss: <b>'+loss.toFixed(4)+'</b> · accuracy: <b>'+(acc*100).toFixed(1)+'%</b>'; } drawNet(); drawLoss(); raf=requestAnimationFrame(loop); }
   function reset(){ cancelAnimationFrame(raf); raf=null; data=makeData(dataSel.value); net=initNet(+hSlider.value); epoch=0; losses=[]; drawNet(); drawLoss(); out.innerHTML='epoch: 0 · loss: — · accuracy: —'; }
-  document.getElementById('nnStart').addEventListener('click',()=>{ if(!raf) loop(); });
-  document.getElementById('nnStop').addEventListener('click',()=>{ cancelAnimationFrame(raf); raf=null; });
-  document.getElementById('nnReset').addEventListener('click',reset);
-  dataSel.addEventListener('change',reset); hSlider.addEventListener('change',reset);
-  redrawFns.push(()=>{drawNet();drawLoss();}); window.addEventListener('resize',()=>{drawNet();drawLoss();});
-  reset();
+  document.getElementById('nnStart').addEventListener('click',()=>{ if(!raf)loop(); }); document.getElementById('nnStop').addEventListener('click',()=>{ cancelAnimationFrame(raf); raf=null; }); document.getElementById('nnReset').addEventListener('click',reset);
+  dataSel.addEventListener('change',reset); hSlider.addEventListener('change',reset); redrawFns.push(()=>{drawNet();drawLoss();}); window.addEventListener('resize',()=>{drawNet();drawLoss();}); reset();
 })();
 
-/* ============ 3 · CNN CONVOLUTION ============ */
+/* ---------- 4b · CNN ---------- */
 (function(){
-  const inC=document.getElementById('cnnIn'), kC=document.getElementById('cnnK'), outC=document.getElementById('cnnOut');
-  const kSel=document.getElementById('cnnKernel'), iSel=document.getElementById('cnnInput');
-  const N=18;
-  const kernels={ edge:[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]], sobelx:[[-1,0,1],[-2,0,2],[-1,0,1]],
-    sobely:[[-1,-2,-1],[0,0,0],[1,2,1]], sharpen:[[0,-1,0],[-1,5,-1],[0,-1,0]],
-    blur:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]], emboss:[[-2,-1,0],[-1,1,1],[0,1,2]] };
-  function makeInput(kind){
-    const g=Array.from({length:N},()=>new Array(N).fill(0));
-    for(let i=0;i<N;i++)for(let j=0;j<N;j++){
-      if(kind==='shape'){ if(i>4&&i<13&&j>4&&j<13)g[i][j]=1; if((i-9)**2+(j-9)**2<10)g[i][j]=0.4; }
-      else if(kind==='cross'){ if(Math.abs(i-9)<2||Math.abs(j-9)<2)g[i][j]=1; }
-      else { if(Math.abs(i-j)<2||Math.abs(i+j-N)<2)g[i][j]=1; }
-    } return g;
-  }
-  function drawGrid(c,grid,signed){
-    const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const n=grid.length; const cell=Math.min(w,h)/n; const ox=(w-cell*n)/2, oy=(h-cell*n)/2;
-    for(let i=0;i<n;i++)for(let j=0;j<n;j++){ let v=grid[i][j]; let col;
-      if(signed){ v=Math.max(-1,Math.min(1,v)); col = v>=0 ? 'rgba(91,140,255,'+v+')' : 'rgba(198,120,240,'+(-v)+')'; g.fillStyle=cssVar('--bg2'); g.fillRect(ox+j*cell,oy+i*cell,cell,cell); g.fillStyle=col; }
-      else { v=Math.max(0,Math.min(1,v)); g.fillStyle='rgba('+[Math.round(40+v*200),Math.round(50+v*200),Math.round(90+v*165)].join(',')+',1)'; }
-      g.fillRect(ox+j*cell,oy+i*cell,cell-0.5,cell-0.5);
-    }
-  }
-  function drawKernel(c,K){
-    const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const n=3; const cell=Math.min(w,h)/n*0.8; const ox=(w-cell*n)/2, oy=(h-cell*n)/2;
-    g.font='bold '+(cell*0.3)+'px JetBrains Mono'; g.textAlign='center'; g.textBaseline='middle';
-    for(let i=0;i<3;i++)for(let j=0;j<3;j++){ const v=K[i][j]; g.fillStyle=cssVar('--panel2'); g.strokeStyle=cssVar('--line');
-      g.fillRect(ox+j*cell,oy+i*cell,cell-3,cell-3); g.strokeRect(ox+j*cell,oy+i*cell,cell-3,cell-3);
-      g.fillStyle = v>0?cssVar('--accent'):(v<0?cssVar('--accent3'):cssVar('--muted'));
-      g.fillText((Math.round(v*100)/100).toString(),ox+j*cell+cell/2-1.5,oy+i*cell+cell/2-1.5); }
-  }
-  function convolve(inp,K){
-    const n=inp.length, o=Array.from({length:n},()=>new Array(n).fill(0));
-    for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){ let s=0; for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++) s+=inp[i+a][j+b]*K[a+1][b+1]; o[i][j]=s; }
-    return o;
-  }
-  function render(){ const inp=makeInput(iSel.value), K=kernels[kSel.value]; drawGrid(inC,inp,false); drawKernel(kC,K); drawGrid(outC,convolve(inp,K),true); }
-  kSel.addEventListener('change',render); iSel.addEventListener('change',render);
-  redrawFns.push(render); window.addEventListener('resize',render); setTimeout(render,80);
-})();
-
-/* ============ 4 · PIPELINE ============ */
-(function(){
-  const steps=[...document.querySelectorAll('#pipe .step')];
-  document.getElementById('pipePlay').addEventListener('click',()=>{
-    steps.forEach(s=>s.classList.remove('active')); let i=0;
-    const t=setInterval(()=>{ steps.forEach(s=>s.classList.remove('active')); if(i<steps.length){ steps[i].classList.add('active'); i++; } else clearInterval(t); },600);
-  });
+  const inC=document.getElementById('cnnIn'),kC=document.getElementById('cnnK'),outC=document.getElementById('cnnOut'),kSel=document.getElementById('cnnKernel'),iSel=document.getElementById('cnnInput'); const N=18;
+  const kernels={edge:[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],sobelx:[[-1,0,1],[-2,0,2],[-1,0,1]],sobely:[[-1,-2,-1],[0,0,0],[1,2,1]],sharpen:[[0,-1,0],[-1,5,-1],[0,-1,0]],blur:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],emboss:[[-2,-1,0],[-1,1,1],[0,1,2]]};
+  function makeInput(kind){ const g=Array.from({length:N},()=>new Array(N).fill(0)); for(let i=0;i<N;i++)for(let j=0;j<N;j++){ if(kind==='shape'){ if(i>4&&i<13&&j>4&&j<13)g[i][j]=1; if((i-9)**2+(j-9)**2<10)g[i][j]=0.4; } else if(kind==='cross'){ if(Math.abs(i-9)<2||Math.abs(j-9)<2)g[i][j]=1; } else { if(Math.abs(i-j)<2||Math.abs(i+j-N)<2)g[i][j]=1; } } return g; }
+  function drawGrid(c,grid,signed){ const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const n=grid.length,cell=Math.min(w,h)/n,ox=(w-cell*n)/2,oy=(h-cell*n)/2;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){ let v=grid[i][j]; if(signed){ v=Math.max(-1,Math.min(1,v)); g.fillStyle=cssVar('--bg2'); g.fillRect(ox+j*cell,oy+i*cell,cell,cell); g.fillStyle=v>=0?'rgba(91,140,255,'+v+')':'rgba(198,120,240,'+(-v)+')'; } else { v=Math.max(0,Math.min(1,v)); g.fillStyle='rgba('+[Math.round(40+v*200),Math.round(50+v*200),Math.round(90+v*165)].join(',')+',1)'; } g.fillRect(ox+j*cell,oy+i*cell,cell-0.5,cell-0.5); } }
+  function drawKernel(c,K){ const {x:g,w,h}=fitCanvas(c); g.clearRect(0,0,w,h); const cell=Math.min(w,h)/3*0.8,ox=(w-cell*3)/2,oy=(h-cell*3)/2; g.font='bold '+(cell*0.3)+'px JetBrains Mono'; g.textAlign='center'; g.textBaseline='middle';
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){ const v=K[i][j]; g.fillStyle=cssVar('--panel2'); g.strokeStyle=cssVar('--line'); g.fillRect(ox+j*cell,oy+i*cell,cell-3,cell-3); g.strokeRect(ox+j*cell,oy+i*cell,cell-3,cell-3); g.fillStyle=v>0?cssVar('--accent'):(v<0?cssVar('--accent3'):cssVar('--muted')); g.fillText((Math.round(v*100)/100).toString(),ox+j*cell+cell/2-1.5,oy+i*cell+cell/2-1.5); } }
+  function conv(inp,K){ const n=inp.length,o=Array.from({length:n},()=>new Array(n).fill(0)); for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){ let s=0; for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)s+=inp[i+a][j+b]*K[a+1][b+1]; o[i][j]=s; } return o; }
+  function render(){ const inp=makeInput(iSel.value),K=kernels[kSel.value]; drawGrid(inC,inp,false); drawKernel(kC,K); drawGrid(outC,conv(inp,K),true); }
+  kSel.addEventListener('change',render); iSel.addEventListener('change',render); redrawFns.push(render); window.addEventListener('resize',render); setTimeout(render,80);
 })();
 </script>
 </body>

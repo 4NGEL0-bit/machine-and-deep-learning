@@ -1,8 +1,6 @@
-# Machine Learning & Cloud
+# Machine & Deep Learning
 
-**Semester 6 (S6) — Machine Learning & Cloud track.**
-
-An interactive, **offline** module covering machine-learning foundations from a single neuron to convolutional networks — each with a **live, in-browser demo** — alongside the cloud and infrastructure-as-code practices that take a model to production. No install, no server, no accounts: open a file and start.
+An interactive, **offline** module covering the full classical machine-learning workflow — regression and classification and the algorithms behind them — and the step up into deep learning. Every core idea has a **live, in-browser demo**. No install, no server.
 
 **→ Open [`index.html`](index.html)** for the full module.
 
@@ -10,22 +8,30 @@ An interactive, **offline** module covering machine-learning foundations from a 
 
 ## What's inside
 
-### Interactive ML labs (pure JavaScript — no frameworks, no CDN math libraries)
+### Live, interactive demos (pure JavaScript — no frameworks, no CDN math libraries)
 
-| Lab | What it does |
-|-----|--------------|
-| **Perceptron** | A single neuron as a linear classifier — drag the weights to move the decision line, or let it learn the boundary from labelled points with the classic perceptron rule. |
-| **Neural network trainer** | A real multi-layer perceptron trained live with **backpropagation** and gradient descent: watch the decision surface form and the loss fall on non-linearly-separable data (two moons, XOR, circle, spiral). Hidden size and learning rate are adjustable. |
-| **CNN convolution** | Slide a 3x3 kernel across an image to build a feature map — edge detect, Sobel X/Y, sharpen, blur, emboss — the operation at the heart of every convolutional network. |
+| Demo | What it does |
+|------|--------------|
+| **Regression playground** | Fits a polynomial (degree 1 = simple linear regression, higher = polynomial regression) to noisy data by **least squares**, live — with R² and MSE, so you can watch the bias–variance trade-off as the degree climbs. |
+| **Classification playground** | The same dataset classified by **KNN, logistic regression, linear SVM, decision tree, or naive Bayes** — each one's real decision boundary, side by side, on blobs / moons / circles. |
+| **Neural network trainer** | A real multi-layer perceptron trained with **backpropagation** on non-linearly-separable data (moons, XOR, circle, spiral) — decision surface + loss curve, adjustable hidden size and learning rate. |
+| **CNN convolution** | Slide a 3×3 kernel over an image to build a feature map — the core operation of a convolutional network. |
 
-### Cloud & Infrastructure-as-Code
+### Algorithm map
 
-Containers (**Docker**), infrastructure as code (**Terraform**), orchestration (**Kubernetes**), and a secured **DevSecOps CI/CD** pipeline — commit -> SAST -> build -> image scan -> `terraform plan` -> rolling deploy — applied across **AWS, GCP and Oracle Cloud**.
+The classical supervised-learning algorithms from the course, by family:
+- **Regression** — linear, multiple linear, polynomial, Support Vector Regression (SVR), decision-tree & random-forest regression.
+- **Classification** — logistic regression, K-Nearest Neighbors, Support Vector Machine (SVM), decision tree, random forest, naive Bayes.
+- **Workflow** — data preprocessing, encoding, feature scaling, train/test split.
+
+### ML for security
+
+The same algorithms applied to security benchmarks: **KDD Cup 99** network-intrusion detection and **phishing email** classification.
 
 ### Project showcase
 
-- **Network Steganography Detection** — CNN-LSTM deep-learning models (PyTorch) detecting data hidden in network traffic, with time-window packet analysis for extraction.
-- **Smart API Payload Mutator** — a reinforcement-learning API fuzzer whose agent is rewarded for responses that signal a vulnerability; a baseline and a research-grade v2 with a measured comparison.
+- **Network Steganography Detection** — CNN-LSTM deep-learning models (PyTorch) detecting data hidden in network traffic.
+- **Smart API Payload Mutator** — a reinforcement-learning API fuzzer, baseline + research-grade v2.
 
 ---
 
@@ -34,9 +40,7 @@ Containers (**Docker**), infrastructure as code (**Terraform**), orchestration (
 - **Easiest:** open [`index.html`](index.html) directly in any modern browser.
 - Or serve the folder: `python3 -m http.server 8080`, then open `http://localhost:8080`.
 
-Everything runs locally in the browser. The only external request is Google Fonts; the demos themselves need no network.
-
----
+Everything runs locally in the browser. The only external request is Google Fonts.
 
 ## Scope & ethics
 
