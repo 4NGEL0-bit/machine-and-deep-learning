@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alert Triage Engine — demo</title>
+<style>
+:root{
+  --bg:#0a0b12; --bg2:#0d0f1a;
+  --card:rgba(21,23,36,.66); --card2:rgba(28,31,48,.55); --solid:#15172a;
+  --line:rgba(140,150,210,.13); --line2:rgba(140,150,210,.22);
+  --ink:#edeef6; --mut:#9aa0bd; --faint:#676d8c;
+  --violet:#8b5cf6; --violet2:#a78bfa; --magenta:#d946ef; --cyan:#38bdf8;
+  --red:#f4455e; --red2:#fb7185; --green:#34d399; --amber:#fbbf24;
+  --red-soft:rgba(244,69,94,.1); --green-soft:rgba(52,211,153,.1);
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -12px rgba(0,0,0,.6);
+  --rad:18px;
+}
+html[data-theme="light"]{
+  --bg:#f4f5fb; --bg2:#eceef9; --card:rgba(255,255,255,.8); --card2:rgba(248,249,254,.75); --solid:#fff;
+  --line:rgba(40,50,110,.1); --line2:rgba(40,50,110,.18);
+  --ink:#141829; --mut:#565d7a; --faint:#8a90ab;
+  --red-soft:rgba(244,69,94,.08); --green-soft:rgba(16,160,110,.1);
+  --violet:#7c3aed; --violet2:#8b5cf6; --red:#e11d48; --green:#059669;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 16px 36px -14px rgba(60,70,130,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 78% -8%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 500px at 8% 4%,rgba(56,189,248,.1),transparent 55%);
+  background-attachment:fixed}
+html[data-theme="light"] body{background-image:radial-gradient(900px 500px at 80% -8%,rgba(139,92,246,.14),transparent 60%),radial-gradient(700px 500px at 6% 2%,rgba(56,189,248,.12),transparent 55%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px;position:relative;z-index:1}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.topbar{position:relative;z-index:3}
+code{font:13px var(--mono);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--violet2)}
+
+/* nav — full-bleed, static (stays in place, does not follow on scroll) */
+.topbar{width:100%;background:color-mix(in srgb,var(--bg) 92%,#000);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+.badge-ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--violet),var(--magenta));display:grid;place-items:center;color:#fff;font:800 13px var(--mono);
+  box-shadow:0 8px 24px -4px rgba(139,92,246,.6),0 0 0 1px rgba(255,255,255,.12) inset}
+.brand small{display:block;font:500 11.5px var(--sans);color:var(--faint);letter-spacing:.3px}
+.topbar .links{margin-left:14px;display:flex;gap:4px}
+.topbar .links a{font:600 13px var(--sans);color:var(--mut);padding:7px 12px;border-radius:9px;transition:.15s;text-decoration:none}
+.topbar .links a:hover{color:var(--ink);background:var(--card2)}
+.topbar .sp{margin-left:auto}
+.icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line2);background:var(--card2);color:var(--mut);cursor:pointer;transition:.15s}
+.icon:hover{color:var(--ink);border-color:var(--violet)}
+
+/* hero */
+.hero{padding:40px 0 10px}
+.kicker{font:700 12px var(--sans);letter-spacing:2.2px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--violet2),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.02;letter-spacing:-1.6px;font-weight:800;margin:14px 0 16px;max-width:15ch}
+.hero h1 .g{background:linear-gradient(120deg,var(--violet2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:17px;color:var(--mut);max-width:60ch;margin:0 0 24px}
+.hero .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:700 14px var(--sans);padding:12px 22px;border-radius:12px;cursor:pointer;transition:.16s;backdrop-filter:blur(8px)}
+.btn:hover{transform:translateY(-1px);border-color:var(--violet)}
+.btn.p{background:linear-gradient(135deg,var(--violet),var(--magenta));border-color:transparent;color:#fff;box-shadow:0 10px 30px -6px rgba(139,92,246,.6)}
+.btn.p:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.th{display:flex;flex-direction:column;gap:3px;font:600 10px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--faint)}
+.th input{accent-color:var(--violet);width:150px}
+.th b{font:700 13px var(--mono);color:var(--ink)}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 18px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.stat .ring{position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:var(--grad);opacity:.14;filter:blur(8px)}
+.stat.clo{--grad:radial-gradient(circle,var(--violet),transparent 70%)}
+.stat.esc{--grad:radial-gradient(circle,var(--red),transparent 70%)}
+.stat.tp{--grad:radial-gradient(circle,var(--green),transparent 70%)}
+.stat.fn{--grad:radial-gradient(circle,var(--amber),transparent 70%)}
+.stat .v{font:800 38px var(--mono);line-height:1;letter-spacing:-2px;position:relative}
+.stat.esc .v{color:var(--red)}.stat.tp .v{color:var(--green)}.stat.fn .v{color:var(--amber)}
+.stat .l{font:600 11px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--faint);margin-top:9px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.ch{display:flex;align-items:center;gap:9px;padding:15px 20px;border-bottom:1px solid var(--line);font:700 11.5px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.ch .live{margin-left:auto;display:none;align-items:center;gap:7px;color:var(--green);text-transform:none;letter-spacing:0;font-weight:600;font-size:12.5px}
+.ch .live i{width:8px;height:8px;border-radius:9px;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.chartcard{margin-bottom:18px}
+#chart{display:block;width:100%}
+
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+.rows{height:404px;overflow-y:auto;padding:10px;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;margin:3px 0;border:1px solid transparent;transition:.16s;animation:slin .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes slin{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.row .sev{font:700 9px var(--mono);width:33px;text-align:center;border-radius:6px;padding:3px 0}
+.row .ttl{font:600 13.5px var(--sans);line-height:1.25}
+.row .ttl small{display:block;color:var(--faint);font:500 11px var(--mono)}
+.row .sc{font:700 13.5px var(--mono);color:var(--mut)}
+.row .vd{font:700 9.5px var(--sans);letter-spacing:.3px;text-transform:uppercase;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.row.esc{background:linear-gradient(90deg,var(--red-soft),transparent);border-color:color-mix(in srgb,var(--red) 30%,transparent);cursor:pointer;box-shadow:0 0 20px -6px rgba(244,69,94,.3)}
+.row.esc:hover{border-color:var(--red)}
+.row.esc .vd{color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 4px 12px -2px rgba(244,69,94,.5)}
+.row.esc .sev{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.row.esc .sc{color:var(--red)}
+.row.clo{opacity:.58}
+.row.clo .vd{color:var(--mut);background:var(--card2);border:1px solid var(--line2)}
+.row.clo .sev{background:var(--card2);color:var(--faint)}
+.row.sel{outline:2px solid var(--violet);outline-offset:-1px;box-shadow:0 0 26px -6px rgba(139,92,246,.5)}
+
+.insp .ih{padding:15px 20px;border-bottom:1px solid var(--line);font:700 11.5px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.insp-empty{padding:52px 22px;text-align:center;color:var(--faint);font-size:13.5px}
+.insp-empty .big{font-size:34px;opacity:.35;margin-bottom:12px}
+.insp-body{padding:20px;animation:fadein .35s}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.insp-title{font:700 17px var(--sans)}
+.insp-sub{font:500 11.5px var(--mono);color:var(--faint);margin:3px 0 16px}
+.verdictline{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.verdictline .score{font:800 28px var(--mono);letter-spacing:-1.5px}
+.vbadge{font:700 10px var(--sans);letter-spacing:.4px;text-transform:uppercase;padding:5px 12px;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 5px 14px -3px rgba(244,69,94,.5)}
+.ctitle{font:600 10px var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.crow{display:grid;grid-template-columns:90px 1fr 58px;gap:11px;align-items:center;margin:10px 0;font-size:12px}
+.crow .cn{color:var(--mut);font-weight:600}
+.crow .cbar{position:relative;height:20px;background:var(--card2);border-radius:6px;border:1px solid var(--line)}
+.crow .cbar .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2)}
+.crow .cbar i{position:absolute;top:1px;bottom:1px;border-radius:5px;width:0;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.crow .cbar i.pos{left:50%;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 12px -2px rgba(244,69,94,.6)}
+.crow .cbar i.neg{right:50%;background:linear-gradient(270deg,var(--violet),var(--violet2))}
+.crow .cv{font:700 11px var(--mono);text-align:right}
+.crow .cv.pos{color:var(--red)}.crow .cv.neg{color:var(--violet2)}
+.insp-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.55}
+.insp-foot b{color:var(--mut)}
+
+.workload{margin-top:18px;padding:20px}
+.workload .t{font:600 10.5px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.wbar{height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--line);position:relative;overflow:hidden;margin:8px 0}
+.wbar i{display:block;height:100%;width:0;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.wbar .lab{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font:700 11px var(--mono);color:var(--ink)}
+.wbar.raw i{background:linear-gradient(90deg,var(--red),var(--red2))}
+.wbar.ml i{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.saved{text-align:center;font:700 15px var(--sans);margin-top:11px;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* how it works */
+.how{margin-top:40px}
+.how h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);font-weight:800;margin:0 0 16px}
+.howgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.howgrid{grid-template-columns:1fr}}
+.howcard{padding:20px 22px}
+.howcard h3{margin:0 0 10px;font-size:15px}
+.howcard ul{margin:0;padding-left:16px;color:var(--mut);font-size:13.5px}.howcard li{margin:5px 0}
+.howcard p{margin:0;color:var(--mut);font-size:13.5px}
+.codeblk{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#0a0c16;overflow:hidden}
+html[data-theme="light"] .codeblk{background:#13172a}
+.codeblk .cbh{padding:8px 13px;border-bottom:1px solid var(--line);font:600 11.5px var(--mono);color:var(--faint)}
+.codeblk pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.65 var(--mono);color:#dfe3f2}
+.k{color:#e0936b}.s{color:#9ece8a}.c{color:#6b7392;font-style:italic}.n{color:#f0c674}.f{color:#78b8e0}
+
+.foot{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+</style>
+</head>
+<body>
+<canvas id="bgfx"></canvas>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="badge-ic">ATE</span><div>Alert Triage Engine<small>Applied ML · Detection · G.M.I</small></div></div>
+    <div class="links"><a href="#live">Live</a><a href="#how">How it works</a></div>
+    <div class="sp"></div>
+    <label class="th" style="margin-right:8px">Threshold <b id="thv">0.60</b><input type="range" id="th" min="30" max="90" value="60"></label>
+    <button class="icon" id="theme" title="Toggle theme">◐</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Detection · ML-assisted triage</div>
+    <h1>Separate the <span class="g">signal</span> from the noise.</h1>
+    <p class="lede">A trained logistic-regression model scores every security alert in real time, auto-closes the benign flood, and surfaces only the few that need a human — each with the exact reason behind its decision.</p>
+    <div class="cta">
+      <button class="btn p" id="run">▶ Run triage</button>
+      <button class="btn" id="rst">Reset</button>
+      <span style="color:var(--faint);font-size:13px">Press Run to start · ~92% of the stream is benign noise</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat clo"><div class="ring"></div><div class="v" id="s-clo">0</div><div class="l">Auto-closed</div></div>
+    <div class="stat esc"><div class="ring"></div><div class="v" id="s-esc">0</div><div class="l">Escalated</div></div>
+    <div class="stat tp"><div class="ring"></div><div class="v" id="s-tp">0</div><div class="l">True incidents caught</div></div>
+    <div class="stat fn"><div class="ring"></div><div class="v" id="s-fn">0</div><div class="l">Missed (false neg)</div></div>
+  </div>
+
+  <div class="card chartcard" id="live">
+    <div class="ch">Decision stream · P(incident) over time<span class="live" id="livei"><i></i>streaming</span></div>
+    <canvas id="chart" data-h="208"></canvas>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ch">Alert queue · click an escalation to inspect</div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="card insp">
+      <div class="ih">Alert inspector</div>
+      <div id="insp"><div class="insp-empty"><div class="big">◎</div>Click an escalated alert to see what drove the decision.</div></div>
+    </div>
+  </div>
+
+  <div class="card workload">
+    <div class="t">Analyst workload · 5 min / alert triaged</div>
+    <div class="wbar raw"><i id="b-raw"></i><span class="lab" id="l-raw">manual: 0</span></div>
+    <div class="wbar ml"><i id="b-ml"></i><span class="lab" id="l-ml">engine: 0</span></div>
+    <div class="saved" id="saved">—</div>
+  </div>
+
+  <section class="how" id="how">
+    <h2>How it decides</h2>
+    <div class="howgrid">
+      <div class="card howcard">
+        <h3>Six features per alert</h3>
+        <ul>
+          <li><b style="color:var(--ink)">severity</b> — the detection rule's own score</li>
+          <li><b style="color:var(--ink)">asset criticality</b> — crown jewel vs test box</li>
+          <li><b style="color:var(--ink)">event rate</b> — bursts beat singletons</li>
+          <li><b style="color:var(--ink)">off-hours</b> — 2am beats 2pm</li>
+          <li><b style="color:var(--ink)">threat-intel hit</b> — IOC match</li>
+          <li><b style="color:var(--ink)">user risk</b> — privileged / flagged account</li>
+        </ul>
+      </div>
+      <div class="card howcard">
+        <h3>Explainable by construction</h3>
+        <p>A class-weighted logistic regression outputs <code>P(incident)</code>. Because the logit is linear, each feature's push is exactly <code>coef × value</code> — the breakdown the inspector shows, identical to what the API returns.</p>
+        <div class="codeblk"><div class="cbh">src/triage/api.py</div><pre><span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+clf = <span class="f">LogisticRegression</span>(class_weight=<span class="s">'balanced'</span>).<span class="f">fit</span>(X, y)
+score  = clf.<span class="f">predict_proba</span>(alert)[:, <span class="n">1</span>]
+action = <span class="s">'escalate'</span> <span class="k">if</span> score &gt; THRESH <span class="k">else</span> <span class="s">'auto_close'</span></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">Simulation, scoring model and metrics all run client-side; the event stream is synthetic. Part of the alert-triage-engine project · signature G.M.I.</div>
+
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const FEAT=["severity","asset_crit","event_rate","off_hours","intel_hit","user_risk"];
+function trainLogit(X,y,epochs,lr){
+  const d=X[0].length,n=X.length; let w=new Array(d).fill(0),b=0; lr=lr||0.4; epochs=epochs||500;
+  const pos=y.reduce((a,c)=>a+c,0)||1,neg=n-pos||1,wp=n/(2*pos),wn=n/(2*neg);
+  for(let e=0;e<epochs;e++){const gw=new Array(d).fill(0);let gb=0;
+    for(let i=0;i<n;i++){let z=b;for(let j=0;j<d;j++)z+=w[j]*X[i][j];
+      const p=1/(1+Math.exp(-z)),sw=(y[i]?wp:wn),er=(p-y[i])*sw;
+      for(let j=0;j<d;j++)gw[j]+=er*X[i][j];gb+=er;}
+    for(let j=0;j<d;j++)w[j]-=lr*gw[j]/n;b-=lr*gb/n;}
+  return {w,b,score:x=>{let z=b;for(let j=0;j<x.length;j++)z+=w[j]*x[j];return 1/(1+Math.exp(-z));},
+    contrib:x=>w.map((wi,j)=>({feature:FEAT[j],value:x[j],contribution:wi*x[j]})).sort((a,c)=>Math.abs(c.contribution)-Math.abs(a.contribution))};
+}
+const ARCH=[["Multiple failed logons","Windows 4625",0.08],["Scheduled task created","Sysmon EID 1",0.05],
+ ["Outbound to new domain","Zeek dns.log",0.10],["PowerShell encoded command","Sysmon EID 1",0.55],
+ ["Port scan detected","Suricata",0.30],["Credential access — LSASS","EDR",0.72],
+ ["Impossible-travel sign-in","Azure AD",0.60],["Malware signature match","EDR",0.80],
+ ["Data-transfer spike","Firewall netflow",0.45],["User added to admins","Windows 4728",0.50],
+ ["DNS tunneling pattern","Zeek dns.log",0.65],["Benign backup job","Cron",0.02]];
+const rnd=Math.random,clamp=v=>Math.max(0,Math.min(1,v)),jit=()=>(rnd()-0.5)*0.55;
+function makeAlert(){
+  const pool=rnd()<0.70?ARCH.filter(a=>a[2]<0.2):ARCH; const a=pool[Math.floor(rnd()*pool.length)];
+  const truth=rnd()<a[2]?1:0;
+  const f=[clamp((truth?0.62:0.42)+jit()),clamp(0.3+rnd()*0.6),clamp((truth?0.58:0.38)+jit()),
+           rnd()<(truth?0.52:0.34)?1:0,rnd()<(truth?0.42:0.12)?1:0,clamp((truth?0.56:0.42)+jit())];
+  return {name:a[0],src:a[1],truth,f,sev:f[0]};
+}
+let MODEL=null;
+function train(){const X=[],y=[];for(let i=0;i<600;i++){const a=makeAlert();X.push(a.f);y.push(a.truth);}MODEL=trainLogit(X,y,500,0.4);}
+
+function setStat(id,val){const el=$('#'+id);const from=+el.textContent||0;if(from===val){el.textContent=val;return;}
+  const t0=performance.now(),dur=300;
+  (function step(t){const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(from+(val-from)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2));if(k<1)requestAnimationFrame(step);})(performance.now());
+}
+
+let hist=[],rafId=null;
+function fitCanvas(c){const h=+(c.dataset.h||208);c.style.height=h+'px';const r=c.getBoundingClientRect();
+  const d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(r.width*d);c.height=Math.round(h*d);
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w:r.width,h};}
+function drawChart(){const c=$('#chart');if(!c)return;const {x,w,h}=fitCanvas(c);
+  x.clearRect(0,0,w,h);const padL=36,padB=18,padT=12,gw=w-padL-12,gh=h-padT-padB;const Y=v=>padT+(1-v)*gh;
+  const cs=getComputedStyle(document.documentElement);
+  const faint=cs.getPropertyValue('--faint').trim(),red=cs.getPropertyValue('--red').trim(),green=cs.getPropertyValue('--green').trim(),vio=cs.getPropertyValue('--violet').trim();
+  x.strokeStyle=cs.getPropertyValue('--line2');x.lineWidth=1;x.font='10px ui-monospace';x.fillStyle=faint;x.textAlign='right';
+  [0,0.25,0.5,0.75,1].forEach(v=>{x.globalAlpha=.6;x.beginPath();x.moveTo(padL,Y(v));x.lineTo(w-12,Y(v));x.stroke();x.globalAlpha=1;x.fillText(v.toFixed(2),padL-6,Y(v)+3);});
+  const th=+$('#th').value/100;x.strokeStyle=vio;x.setLineDash([5,4]);x.lineWidth=1.5;
+  x.beginPath();x.moveTo(padL,Y(th));x.lineTo(w-12,Y(th));x.stroke();x.setLineDash([]);
+  x.fillStyle=vio;x.textAlign='left';x.fillText('threshold '+th.toFixed(2),padL+4,Y(th)-5);
+  const win=hist.slice(-80),n=win.length;
+  win.forEach((d,i)=>{const px=padL+(n<=1?gw:i/(80-1)*gw),py=Y(d.score);
+    d.r=(d.r||0)+((d.esc?4.8:3.3)-(d.r||0))*0.22;
+    x.fillStyle=d.esc?red:green;x.globalAlpha=d.esc?.95:.55;
+    if(d.esc){x.shadowColor=red;x.shadowBlur=10;}else{x.shadowBlur=0;}
+    x.beginPath();x.arc(px,py,d.r,0,7);x.fill();x.shadowBlur=0;x.globalAlpha=1;});
+}
+function chartLoop(){drawChart();rafId=requestAnimationFrame(chartLoop);}
+
+let timer=null,state=null;
+function reset(){clearInterval(timer);timer=null;if(rafId)cancelAnimationFrame(rafId);rafId=null;hist=[];
+  state={i:0,N:90,clo:0,esc:0,tp:0,fn:0};$('#rows').innerHTML='';$('#livei').style.display='none';
+  ['s-clo','s-esc','s-tp','s-fn'].forEach(id=>$('#'+id).textContent='0');
+  $('#b-raw').style.width='0';$('#b-ml').style.width='0';$('#l-raw').textContent='manual: 0';$('#l-ml').textContent='engine: 0';
+  $('#saved').textContent='—';$('#insp').innerHTML='<div class="insp-empty"><div class="big">◎</div>Click an escalated alert to see what drove the decision.</div>';
+  $('#run').disabled=false;$('#rst').disabled=true;drawChart();}
+function sevTxt(v){return v>0.66?'HI':v>0.4?'MED':'LOW';}
+function tick(){
+  if(state.i>=state.N){clearInterval(timer);timer=null;$('#livei').style.display='none';$('#run').disabled=false;finish();return;}
+  state.i++;const a=makeAlert(),p=MODEL.score(a.f),th=+$('#th').value/100,esc=p>=th;
+  if(esc){state.esc++;if(a.truth)state.tp++;}else{state.clo++;if(a.truth)state.fn++;}
+  hist.push({score:p,esc,r:0});
+  const row=document.createElement('div');row.className='row '+(esc?'esc':'clo');
+  row.innerHTML='<span class="sev">'+sevTxt(a.sev)+'</span><span class="ttl">'+a.name+'<small>'+a.src+'</small></span>'+
+    '<span class="sc">'+p.toFixed(2)+'</span><span class="vd">'+(esc?'escalate':'auto-close')+'</span>';
+  if(esc)row.onclick=()=>inspect(a,p,row);
+  const rows=$('#rows');const nb=rows.scrollHeight-rows.scrollTop-rows.clientHeight<60;
+  rows.appendChild(row);while(rows.children.length>300)rows.removeChild(rows.firstChild);if(nb)rows.scrollTop=rows.scrollHeight;
+  setStat('s-clo',state.clo);setStat('s-esc',state.esc);setStat('s-tp',state.tp);setStat('s-fn',state.fn);
+  $('#b-raw').style.width=(state.i/state.N*100)+'%';$('#b-ml').style.width=(state.esc/state.N*100)+'%';
+  $('#l-raw').textContent='manual: '+state.i;$('#l-ml').textContent='engine: '+state.esc;
+}
+function inspect(a,p,row){
+  document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));if(row)row.classList.add('sel');
+  const cs=MODEL.contrib(a.f),max=Math.max(...cs.map(c=>Math.abs(c.contribution)))||1;let rows='';
+  cs.forEach(c=>{const pct=Math.abs(c.contribution)/max*50,pos=c.contribution>=0;
+    rows+='<div class="crow"><span class="cn">'+c.feature+'</span><span class="cbar"><span class="mid"></span><i class="'+(pos?'pos':'neg')+'" data-w="'+pct+'"></i></span>'+
+      '<span class="cv '+(pos?'pos':'neg')+'">'+(pos?'+':'')+c.contribution.toFixed(2)+'</span></div>';});
+  $('#insp').innerHTML='<div class="insp-body"><div class="insp-title">'+a.name+'</div><div class="insp-sub">'+a.src+'</div>'+
+    '<div class="verdictline"><span class="score" style="color:var(--red)">'+p.toFixed(2)+'</span><span class="vbadge">escalated</span>'+
+      '<span style="color:var(--faint);font-size:12px;margin-left:auto">P(incident)</span></div>'+
+    '<div class="ctitle">Feature contributions · coef × value</div>'+rows+
+    '<div class="insp-foot">Bars right (<b style="color:var(--red)">red</b>) pushed toward <b>incident</b>; left (<b style="color:var(--violet2)">violet</b>) toward benign. Their sum through a sigmoid is the score above — exactly what the API returns in <b>contributions</b>.</div></div>';
+  requestAnimationFrame(()=>document.querySelectorAll('#insp .cbar i').forEach(el=>{el.style.width=el.dataset.w+'%';}));
+}
+function finish(){const manual=state.N*5,ml=state.esc*5,saved=manual-ml,pct=Math.round(saved/manual*100);
+  const tot=state.tp+state.fn,recall=tot?Math.round(state.tp/tot*100):100;
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}drawChart();
+  $('#saved').textContent='≈ '+Math.round(saved/60*10)/10+' analyst-hours saved · '+pct+'% smaller queue · caught '+recall+'% of incidents';}
+function run(){if(!MODEL)train();reset();$('#run').disabled=true;$('#rst').disabled=false;$('#livei').style.display='flex';
+  timer=setInterval(tick,300);chartLoop();}
+$('#run').onclick=run;$('#rst').onclick=reset;
+$('#th').oninput=()=>{$('#thv').textContent=(+$('#th').value/100).toFixed(2);drawChart();};
+$('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light';drawChart();};
+addEventListener('resize',drawChart);
+reset();
+
+/* interactive node-network background (a drifting threat graph that reaches to the cursor) */
+(function(){
+  const c=document.getElementById('bgfx');if(!c)return;const x=c.getContext('2d');
+  let W=0,H=0,parts=[],mouse={x:-999,y:-999};
+  function size(){const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+  function init(){const n=Math.min(76,Math.round(W*H/24000));parts=[];for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.26,vy:(Math.random()-.5)*.26});}
+  addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  addEventListener('mouseout',()=>{mouse.x=mouse.y=-999;});
+  function rgba(hex,a){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(h=>h+h).join('');
+    return `rgba(${parseInt(hex.slice(0,2),16)},${parseInt(hex.slice(2,4),16)},${parseInt(hex.slice(4,6),16)},${a})`;}
+  function loop(){const cs=getComputedStyle(document.documentElement);
+    const vio=cs.getPropertyValue('--violet').trim(),cyan=cs.getPropertyValue('--cyan').trim();
+    x.clearRect(0,0,W,H);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy)||1;
+      if(d<190){p.vx+=dx/d*0.006;p.vy+=dy/d*0.006;}
+      p.vx=Math.max(-.6,Math.min(.6,p.vx));p.vy=Math.max(-.6,Math.min(.6,p.vy));});
+    for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){const a=parts[i],b=parts[j];
+      const dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<130){x.strokeStyle=rgba(vio,(1-dd/130)*0.13);x.lineWidth=1;
+        x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    if(mouse.x>0){parts.forEach(p=>{const dd=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(dd<190){x.strokeStyle=rgba(cyan,(1-dd/190)*0.38);x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mouse.x,mouse.y);x.stroke();}});
+      x.fillStyle=rgba(cyan,.5);x.beginPath();x.arc(mouse.x,mouse.y,2.6,0,7);x.fill();}
+    parts.forEach(p=>{x.fillStyle=rgba(vio,.5);x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();});
+    requestAnimationFrame(loop);}
+  addEventListener('resize',()=>{size();init();});size();init();loop();
+})();
+</script>
+</body>
+</html>
