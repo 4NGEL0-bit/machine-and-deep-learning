@@ -24,7 +24,7 @@ The classical supervised-learning algorithms from the course, by family:
 - **Classification** — logistic regression, K-Nearest Neighbors, Support Vector Machine (SVM), decision tree, random forest, naive Bayes.
 - **Workflow** — data preprocessing, encoding, feature scaling, train/test split.
 
-### ML for security
+### ML & DL for security
 
 The same algorithms applied to security benchmarks: **KDD Cup 99** network-intrusion detection and **phishing email** classification.
 
