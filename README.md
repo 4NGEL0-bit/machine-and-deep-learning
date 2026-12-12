@@ -28,10 +28,20 @@ The classical supervised-learning algorithms from the course, by family:
 
 The same algorithms applied to security benchmarks: **KDD Cup 99** network-intrusion detection and **phishing email** classification.
 
-### Project showcase
+### Applied projects
 
-- **Network Steganography Detection** — CNN-LSTM deep-learning models (PyTorch) detecting data hidden in network traffic.
-- **Smart API Payload Mutator** — a reinforcement-learning API fuzzer, baseline + research-grade v2.
+Each folder is a standalone, deployable project: a Python package served over FastAPI, a pytest suite, a Dockerfile, a design document and model card, and an interactive browser demo (`demo/index.html`). Each has its own CI workflow — lint, strict type-checking, code and dependency security scans, tests with a coverage gate, and a container scan.
+
+| Project | Technique | Task |
+|---------|-----------|------|
+| [`alert-triage-engine`](alert-triage-engine/) | Logistic regression (scikit-learn) | Scores security alerts: auto-closes the noise, escalates the rest, with the reason behind every decision |
+| [`network-intrusion-detector`](network-intrusion-detector/) | Random forest (scikit-learn) | Classifies network connections into normal, DoS, probe, R2L and U2R |
+| [`malware-vision`](malware-vision/) | CNN, from scratch in NumPy | Classifies malware family from raw bytes rendered as a greyscale image |
+| [`dga-detector`](dga-detector/) | Character-level LSTM, from scratch in NumPy | Flags DGA domains used for malware command-and-control |
+| [`adversarial-lab`](adversarial-lab/) | MLP with FGSM / PGD, from scratch in NumPy | Evasion attacks on a classifier, and adversarial training as a defense |
+| [`phish-detector`](phish-detector/) | Multinomial Naive Bayes, from scratch in NumPy | Flags phishing URLs and shows which tokens drove each verdict |
+
+Related work in separate repositories: **Network Steganography Detection** (CNN-LSTM models in PyTorch detecting data hidden in network traffic) and **Smart API Payload Mutator** (a reinforcement-learning API fuzzer, baseline + research-grade v2).
 
 ---
 
@@ -41,6 +51,8 @@ The same algorithms applied to security benchmarks: **KDD Cup 99** network-intru
 - Or serve the folder: `python3 -m http.server 8080`, then open `http://localhost:8080`.
 
 Everything runs locally in the browser. The only external request is Google Fonts.
+
+Each applied project runs on its own from its folder: `pip install -e .` then `uvicorn`, or `docker build .` — see the project's `docs/DESIGN.md`.
 
 ## Scope & ethics
 
