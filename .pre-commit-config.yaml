@@ -1,0 +1,40 @@
+# Run `pre-commit install` once; hooks then run on every commit.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check      # lint
+      - id: ruff-format     # format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      - id: mypy
+        name: mypy (alert-triage-engine)
+        files: ^alert-triage-engine/src/
+        args: [--config-file=alert-triage-engine/pyproject.toml]
+        additional_dependencies: [numpy, scikit-learn, fastapi, pydantic]
+      - id: mypy
+        name: mypy (network-intrusion-detector)
+        files: ^network-intrusion-detector/src/
+        args: [--config-file=network-intrusion-detector/pyproject.toml]
+        additional_dependencies: [numpy, scikit-learn, fastapi, pydantic]
+      - id: mypy
+        name: mypy (malware-vision)
+        files: ^malware-vision/src/
+        args: [--config-file=malware-vision/pyproject.toml]
+        additional_dependencies: [numpy, fastapi, pydantic]
+      - id: mypy
+        name: mypy (dga-detector)
+        files: ^dga-detector/src/
+        args: [--config-file=dga-detector/pyproject.toml]
+        additional_dependencies: [numpy, fastapi, pydantic]
+      - id: mypy
+        name: mypy (adversarial-lab)
+        files: ^adversarial-lab/src/
+        args: [--config-file=adversarial-lab/pyproject.toml]
+        additional_dependencies: [numpy, fastapi, pydantic]
+      - id: mypy
+        name: mypy (phish-detector)
+        files: ^phish-detector/src/
+        args: [--config-file=phish-detector/pyproject.toml]
+        additional_dependencies: [numpy, fastapi, pydantic]
