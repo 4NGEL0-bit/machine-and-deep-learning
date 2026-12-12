@@ -1,0 +1,72 @@
+name: network-intrusion-detector
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "network-intrusion-detector/**"
+      - ".github/workflows/network-intrusion-detector.yml"
+  pull_request:
+    paths:
+      - "network-intrusion-detector/**"
+      - ".github/workflows/network-intrusion-detector.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: network-intrusion-detector
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: network-intrusion-detector/pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip setuptools
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts
+
+      - name: Type-check (mypy)
+        run: mypy src
+
+      - name: Security — code (bandit)
+        run: bandit -r src -q
+
+      - name: Security — dependencies (pip-audit)
+        run: pip-audit
+
+      - name: Build dataset and model
+        run: |
+          python scripts/generate_data.py --n 8000
+          python scripts/train.py
+
+      - name: Tests + coverage gate
+        run: pytest --cov=ids --cov-report=term-missing --cov-fail-under=80
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t network-intrusion-detector:ci .
+
+      - name: Security — container (trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: network-intrusion-detector:ci
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: "0"   # report findings; base-image CVEs don't block the build

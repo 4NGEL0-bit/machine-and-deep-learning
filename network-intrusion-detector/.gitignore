@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated artifacts — reproduced by scripts/CI, not versioned.
+models/
+data/connections.csv
+
+# coverage data
+.coverage
+.coverage.*
+htmlcov/
