@@ -145,9 +145,12 @@ code{font:13px var(--mono);background:var(--card2);border:1px solid var(--line);
 .k{color:#e0936b}.s{color:#c7b36a}.c{color:#857a63;font-style:italic}.f{color:#d8a657}
 
 .foot{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--solid)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--solid)}::-webkit-scrollbar-thumb:hover{background:var(--amber)}html{scrollbar-width:thin;scrollbar-color:var(--line2) var(--solid)}
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0a0a0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .55s ease;cursor:pointer"><div style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.95;color:#ada493;min-height:92px;text-align:left;width:300px" id="gatetxt"></div><div style="width:200px;height:2px;background:#2a2718;border-radius:2px;overflow:hidden"><i id="gatebar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width 1.7s cubic-bezier(.4,0,.1,1)"></i></div></div>
 <canvas id="bgfx"></canvas>
 <div class="topbar">
   <div class="topbar-inner">
@@ -342,5 +345,10 @@ buildMatrix();reset();
   addEventListener('resize',size);size();loop();
 })();
 </script>
+<script>
+(function(){addEventListener('keydown',function(e){var a=(document.activeElement||{}).tagName||'';if(/INPUT|TEXTAREA|SELECT/.test(a))return;if(e.key==='t'||e.key==='T'){var tb=document.querySelector('#themebtn,#theme,[data-theme-toggle],.theme-toggle,.theme-btn,.theme');if(tb)tb.click();}});})();
+(function(){var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;var gate=document.getElementById('gate');if(!gate)return;if(reduce){gate.style.display='none';return;}var lines=["&gt; flow features ....... ok", "&gt; nsl-kdd ............. ok", "&gt; ids model ........... ok", "&gt; intrusion detector .. ready"];var gt=document.getElementById('gatetxt');var li=0;function done(){gate.style.opacity='0';setTimeout(function(){gate.style.display='none';},600);}gate.addEventListener('click',done);setTimeout(function(){var b=document.getElementById('gatebar');if(b)b.style.width='100%';},60);(function typ(){if(li>=lines.length){setTimeout(done,480);return;}gt.innerHTML+=(li?'<br>':'')+'<span style="color:#f59e0b">'+lines[li]+'</span>';li++;setTimeout(typ,340);})();})();
+</script>
+<script>(function(){var K='mdl-nid';var r=document.documentElement;try{var s=localStorage.getItem(K);if(s)r.setAttribute('data-theme',s);}catch(e){}new MutationObserver(function(){try{localStorage.setItem(K,r.getAttribute('data-theme')||'');}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']});})();</script>
 </body>
 </html>

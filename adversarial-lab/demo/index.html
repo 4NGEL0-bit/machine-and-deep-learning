@@ -160,9 +160,15 @@
   h1{background:linear-gradient(180deg, var(--head), #d8a8b8); -webkit-background-clip:text; background-clip:text; color:transparent}
   h1 em{-webkit-text-fill-color:var(--accent)}
   @media(prefers-reduced-motion:reduce){.card h2::after{animation:none}}
+
+:root[data-theme="light"]{--bg:#eef1f6;--bg2:#e6eaf2;--panel:rgba(255,255,255,0.82);--panel-solid:#ffffff;--border:#dde2ec;--border-lit:#c6cedd;--text:#2a2f3c;--head:#12151e;--muted:#5a6276}
+.gmi-fab{position:fixed;top:14px;right:14px;z-index:9998;width:40px;height:36px;border-radius:9px;border:1px solid var(--border);background:var(--panel-solid);color:var(--accent);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.2s}.gmi-fab:hover{border-color:var(--accent)}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;border:2px solid var(--bg2)}::-webkit-scrollbar-thumb:hover{background:var(--accent)}html{scrollbar-width:thin;scrollbar-color:var(--border) var(--bg2)}
 </style>
 </head>
 <body>
+<button id="themebtn" class="gmi-fab" title="Toggle theme (t)" aria-label="Toggle theme">&#9680;</button>
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0b0710;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .55s ease;cursor:pointer"><div style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.95;color:#8a6f93;min-height:92px;text-align:left;width:300px" id="gatetxt"></div><div style="width:200px;height:2px;background:#2a1830;border-radius:2px;overflow:hidden"><i id="gatebar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#fb3b5c,#e879f9);transition:width 1.7s cubic-bezier(.4,0,.1,1)"></i></div></div>
 <canvas id="bg"></canvas>
 
 <header class="topbar">
@@ -452,6 +458,10 @@ document.addEventListener('pointermove',function(e){
   c.style.setProperty('--mx',(e.clientX-r.left)+'px');
   c.style.setProperty('--my',(e.clientY-r.top)+'px');
 });
+</script>
+<script>
+(function(){var K='mdl-adv';try{var s=localStorage.getItem(K);if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}function at(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(K,t);}catch(e){}}var tb=document.getElementById('themebtn');if(tb)tb.onclick=function(){at(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');};addEventListener('keydown',function(e){var a=(document.activeElement||{}).tagName||'';if(/INPUT|TEXTAREA|SELECT/.test(a))return;if(e.key==='t'||e.key==='T')at(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');});})();
+(function(){var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;var gate=document.getElementById('gate');if(!gate)return;if(reduce){gate.style.display='none';return;}var lines=["&gt; load classifier ..... ok", "&gt; perturbation ........ ok", "&gt; epsilon sweep ....... ok", "&gt; adversarial lab ..... ready"];var gt=document.getElementById('gatetxt');var li=0;function done(){gate.style.opacity='0';setTimeout(function(){gate.style.display='none';},600);}gate.addEventListener('click',done);setTimeout(function(){var b=document.getElementById('gatebar');if(b)b.style.width='100%';},60);(function typ(){if(li>=lines.length){setTimeout(done,480);return;}gt.innerHTML+=(li?'<br>':'')+'<span style="color:#fb3b5c">'+lines[li]+'</span>';li++;setTimeout(typ,340);})();})();
 </script>
 </body>
 </html>
